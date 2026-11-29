@@ -4,6 +4,14 @@
 // 11/20~21 항목은 예전 분류(tool/blade/beacon/format/mung)를 그대로 둡니다.
 window.NEWS = [
   {
+    date: "2026-11-29",
+    lead: "오늘은 검수를 통과한 새 AI 소식이 없어요.",
+    glance: [],
+    top: [],
+    items: [],
+    review: { candidates: 7, passed: 0, note: "DeepSeekMath-V2(11.27)·Fireworks AI 유출 확대(11월 초 이후 후속)는 24시간 밖이거나 발행 시각을 확인하지 못했어요. 코그니션 SWE-2.1·사카나 AI·프리즘ML은 AI타임스 기사만 있어 공식 원문·두 번째 매체 확인이 안 됐어요. Meta Muse 관련 로이터 보도는 원문을 확인하지 못했고, GPT-6.2·Gemini 4 Neon·Qwen4-Max는 며칠 지난 소식이에요. 집계 사이트 글만 있는 것은 뺐어요." }
+  },
+  {
     date: "2026-11-28",
     lead: "오늘은 검수를 통과한 새 AI 소식이 없어요.",
     glance: [],
