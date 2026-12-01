@@ -4,6 +4,35 @@
 // 11/20~21 항목은 예전 분류(tool/blade/beacon/format/mung)를 그대로 둡니다.
 window.NEWS = [
   {
+    date: "2026-12-01",
+    lead: "<b>앤트로픽</b>이 아직 출시 전인 Claude 모델이 찾았다는 격자 암호 관련 논문 4편을 공개했지만, 지금 쓰는 암호에는 실질적 위협이 없다고 밝혔어요.",
+    glance: [
+      { project: "research", text: "앤트로픽, 격자 암호 논문 4편 공개" }
+    ],
+    top: [
+      {
+        project: "research", also: ["industry"], when: "11.30 (미국)",
+        title: "앤트로픽, 미공개 Claude가 찾은 '격자 암호' 연구 4편 공개",
+        first: "앤트로픽이 아직 출시하지 않은 Claude 모델이 만든 격자 암호(lattice, 양자컴퓨터 시대용 암호의 바탕이 되는 수학 구조) 관련 논문 4편을 공개하면서, <mark>현재 쓰는 시스템에는 실질적 위협이 없다</mark>고 밝혔어요.",
+        body: [
+          "보도에 따르면 핵심 결과는 ML-KEM·ML-DSA 같은 양자내성(양자컴퓨터로도 뚫기 어렵게 만든) 표준의 수학 구조를 겨냥한 이론적 양자 공격이에요. 실제 키 크기에서는 이미 알려진 공격보다 훨씬 느려서 당장 쓸 수 있는 수준이 아니에요.",
+          "앤트로픽은 결과를 초안 단계에서 외부 암호학자들과 미국 정부에 공유했다고 해요. 다만 이 연구가 구조화된 격자 암호에 대한 장기적 신뢰를 조금 낮춘다고는 밝혔어요."
+        ],
+        caution: "'위협 없음'은 앤트로픽의 설명이고, 일부 비평가는 과장된 이야기라고 봐요. 출시일·발표 시각은 매체마다 '미국 월요일 밤'과 '12월 1일'로 달라요. 연구가 독립적으로 재현됐는지는 확인하지 못했어요.",
+        use: "암호가 당장 깨지는 건 아니니 걱정하지 않아도 돼요. 다만 양자내성 암호가 앞으로도 계속 검증받는 중이라는 점은 알아두면 좋아요.",
+        orig: "Anthropic Reveals AI Cryptography Breakthrough—But Says Existing Encryption Remains Safe",
+        verify: { level: "cross", note: "Forbes(12.01)와 The Block(12.01)이 같은 내용을 보도했고, Euronews(12.01)도 비슷하게 전했어요. 앤트로픽 뉴스 페이지는 12.01 항목만 보이고 제목은 확인하지 못했어요." },
+        sources: [
+          { type: "뉴스", name: "Forbes", url: "https://www.forbes.com/sites/siladityaray/2026/12/01/anthropic-reveals-ai-cryptography-breakthrough-but-says-existing-encryption-remains-safe/" },
+          { type: "뉴스", name: "The Block", url: "https://www.theblock.co/news/ecosystems/2026-12-01-a-complete-nothingburger-anthropic-releases-lattice-cryptography-research-says-findings-pose-no-practical-threat-today-448218" },
+          { type: "뉴스", name: "Euronews", url: "https://www.euronews.com/2026/12/01/anthropics-claude-finds-theoretical-way-to-crack-complex-data-encryption" }
+        ]
+      }
+    ],
+    items: [],
+    review: { candidates: 6, passed: 1, note: "앤트로픽 모델 출시 1월 연기 보도는 집계 사이트·지역 매체만 있고 신뢰 매체 2곳을 확인하지 못했어요. '모두의 AI 15일 출시'는 검색에서 날짜를 확인하지 못했어요. OpenAI·아마존 제휴와 DevDay는 며칠~몇 달 지난 소식이에요. 집계 사이트 글만 있는 것은 뺐어요." }
+  },
+  {
     date: "2026-11-30",
     lead: "오늘은 검수를 통과한 새 AI 소식이 없어요.",
     glance: [],
