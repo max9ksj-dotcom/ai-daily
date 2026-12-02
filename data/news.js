@@ -4,6 +4,34 @@
 // 11/20~21 항목은 예전 분류(tool/blade/beacon/format/mung)를 그대로 둡니다.
 window.NEWS = [
   {
+    date: "2026-12-02",
+    lead: "<b>엔비디아</b>가 차세대 오픈 모델 '네모트론 4'를 발표했어요. 첫 모델은 내년 초에 나와요.",
+    glance: [
+      { project: "model", text: "엔비디아, 네모트론 4 발표" }
+    ],
+    top: [
+      {
+        project: "model", also: ["industry"], when: "12.01 (미국)",
+        title: "엔비디아, 오픈 모델 '네모트론 4' 발표…내년 초 첫 모델 출시",
+        first: "엔비디아가 코딩과 AI 에이전트(스스로 일을 처리하는 AI)에 맞춘 차세대 오픈 모델 <b>네모트론 4</b>를 발표했고, <mark>첫 모델은 내년 초에 출시</mark>될 예정이에요.",
+        body: [
+          "CNBC 보도에 따르면 네모트론 4는 어려운 계획을 맡는 Ultra, 에이전트용 Super, 대량의 단순 작업용 Lightning 세 가지 크기로 나뉘어요. 오픈 모델은 누구나 내려받아 자기 환경에서 돌릴 수 있는 모델이에요.",
+          "AI타임스도 코딩·기업 지식 업무·에이전트 작업에 특화된 제품군이고, 첫 모델은 내년 초 나온다고 전했어요."
+        ],
+        caution: "아직 출시된 모델이 아니라 발표예요. 성능 수치나 정확한 출시일은 확인하지 못했어요. 두 보도 모두 엔비디아 발표를 전하는 내용이고, 엔비디아 공식 원문은 직접 확인하지 못했어요.",
+        use: "나중에 공개되면 무료로 받아 로컬에서 코딩 에이전트를 실험해 볼 수 있어요.",
+        orig: "Nvidia announces Nemotron 4 with open-model champion Huang back at the helm",
+        verify: { level: "cross", note: "CNBC(12.01 미국 기준)와 AI타임스(12.02)가 같은 내용을 독립적으로 보도했어요. CNBC 원문은 접속이 막혀 검색 결과 요약으로 확인했어요." },
+        sources: [
+          { type: "뉴스", name: "CNBC", url: "https://cnbc.com/2026/12/01/nvidia-nemotron-4-open-models.html" },
+          { type: "뉴스", name: "AI타임스", url: "https://www.aitimes.com/news/articleView.html?idxno=218018" }
+        ]
+      }
+    ],
+    items: [],
+    review: { candidates: 7, passed: 1, note: "아마존 오픈 모델 '에르고'(CNBC)는 두 번째 신뢰 매체를 확인하지 못했어요. GPT-6.2 사이버는 공식 글이 없고 인도 매체 기사뿐이에요. 구글 '셀젬마'·엠보 휴머노이드·동형암호 LLM은 AI타임스 기사만 있어 뺐어요. 시간이 부족해 추가 검증을 더 하지 못했어요." }
+  },
+  {
     date: "2026-12-01",
     lead: "<b>앤트로픽</b>이 아직 출시 전인 Claude 모델이 찾았다는 격자 암호 관련 논문 4편을 공개했지만, 지금 쓰는 암호에는 실질적 위협이 없다고 밝혔어요.",
     glance: [
