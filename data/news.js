@@ -4,6 +4,34 @@
 // 11/20~21 항목은 예전 분류(tool/blade/beacon/format/mung)를 그대로 둡니다.
 window.NEWS = [
   {
+    date: "2026-12-03",
+    lead: "<b>오픈AI</b>가 상시 개인 AI 비서 '닷츠'를 월 20달러 플러스 요금제로 넓혔어요.",
+    glance: [
+      { project: "product", text: "[후속] 오픈AI 닷츠, 플러스로 확대" }
+    ],
+    top: [
+      {
+        project: "product", when: "12.02 (미국)",
+        title: "[후속] 오픈AI '닷츠', 플러스 요금제로 확대…국내 8개사 연동",
+        first: "오픈AI가 항상 켜져 일을 대신 처리하는 개인 AI 비서 <b>닷츠</b>를 <mark>월 20달러 ChatGPT 플러스 이용자에게도 제공</mark>하기 시작했어요.",
+        body: [
+          "Bloomberg는 오픈AI가 수요일(미국)에 닷츠 제공 범위를 플러스 구독자까지 넓혔다고 전했어요. 닷츠는 9월 개발자 행사에서 처음 공개된 에이전트(스스로 일을 처리하는 AI)예요.",
+          "AI타임스는 한국에서는 올리브영·무신사 등 국내 8개사와 연동해 쇼핑·배달·여행 같은 분야에서 쓸 수 있게 됐다고 전했어요."
+        ],
+        caution: "Engadget 등은 플러스 제공이 11월 중순부터 일부 이용자 대상 테스트였다고 전해, 오늘 확대가 '전면 출시'인지는 분명하지 않아요. 지역·사용량 한도는 확인하지 못했고, 오픈AI 공식 글은 직접 확인하지 못했어요.",
+        use: "플러스를 쓴다면 설정에서 닷츠가 열렸는지 확인해 보세요.",
+        orig: "OpenAI expands availability of its Dots agent to ChatGPT Plus",
+        verify: { level: "cross", note: "Bloomberg 뉴스레터(12.03)와 AI타임스(12.03)가 같은 확대 소식을 독립적으로 전했어요. 원문 페이지는 접속이 막혀 검색 결과 요약으로 확인했어요." },
+        sources: [
+          { type: "뉴스", name: "Bloomberg", url: "https://www.bloomberg.com/news/newsletters/2026-12-03/ai-firms-push-agents-but-banks-companies-warn-of-risks" },
+          { type: "뉴스", name: "AI타임스", url: "https://www.aitimes.com/news/articleView.html?idxno=218051" }
+        ]
+      }
+    ],
+    items: [],
+    review: { candidates: 9, passed: 1, note: "제미나이 4 라이브는 9to5Google 외 신뢰 매체·공식 글을 확인하지 못했어요. 아마존 에르고·디스커버리 루프 12억 달러는 근거를 찾지 못했거나 숫자가 달라 뺐어요. 애플-오픈AI 분쟁, EU 누드화 앱 금지, 퍼플렉시티 사이버 공격은 집계 사이트 요약뿐이라 뺐어요. 시간이 부족해 추가 검증은 못 했어요." }
+  },
+  {
     date: "2026-12-02",
     lead: "<b>엔비디아</b>가 차세대 오픈 모델 '네모트론 4'를 발표했어요. 첫 모델은 내년 초에 나와요.",
     glance: [
