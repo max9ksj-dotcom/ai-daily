@@ -4,6 +4,35 @@
 // 11/20~21 항목은 예전 분류(tool/blade/beacon/format/mung)를 그대로 둡니다.
 window.NEWS = [
   {
+    date: "2026-12-04",
+    lead: "<b>구글·오픈AI·앤트로픽</b> 등 빅테크 9곳이 AI 시대에 대비해 양자내성 암호로 빨리 옮기자는 공동 성명을 냈어요.",
+    glance: [
+      { project: "industry", text: "빅테크 9곳, 양자내성 암호 전환 촉구" }
+    ],
+    top: [
+      {
+        project: "industry", also: ["research"], when: "12.02 (미국)",
+        title: "구글·오픈AI·앤트로픽 등 9곳 \"양자내성 암호로 서둘러 옮기자\" 공동 성명",
+        first: "아마존·애플·구글·메타·마이크로소프트·오픈AI·앤트로픽 등 9곳이 <mark>NIST의 양자내성 암호(PQC) 표준으로 최대한 빨리 전환하자</mark>는 공동 성명을 냈어요.",
+        body: [
+          "양자내성 암호는 미래의 강력한 컴퓨터나 AI가 기존 암호를 깨도 버틸 수 있게 만든 새 암호 방식이에요. 성명은 미국 정부의 권고를 지지하며, 기업과 정부가 전환을 서두르라고 촉구해요.",
+          "서명 기업은 아마존, 앤트로픽, 애플, 클라우드플레어, 구글, 메타, 마이크로소프트, 오픈AI, 오라클이에요. 앞서 앤트로픽이 11월 30일 공개한 격자 암호 논문들이 있었지만, 앤트로픽은 지금 쓰는 암호에 실질적 위협은 없다고 밝혔어요."
+        ],
+        caution: "성명 날짜는 12월 2일(미국)이라 24시간이 조금 넘었을 수 있어요. 오늘 9to5Google(12.03)·Tech Times(12.04) 보도가 이어져 실었어요. 매체에 따라 서명 기업 목록이 달라요(메타 포함 여부). 여기서는 앤트로픽 공식 페이지를 따랐어요.",
+        use: "서비스를 만든다면 쓰는 라이브러리가 PQC 표준을 지원하는지 한 번 살펴보세요.",
+        orig: "Joint statement on transition to post-quantum cryptography",
+        verify: { level: "official", note: "앤트로픽 공식 페이지(12.02 게시)에서 내용과 서명 기업을 직접 확인했고, 9to5Google(12.03)과 Tech Times(12.04)도 같은 내용을 보도했어요." },
+        sources: [
+          { type: "공식", name: "Anthropic", url: "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" },
+          { type: "뉴스", name: "9to5Google", url: "https://9to5google.com/2026/12/03/google-anthropic-openai-big-tech-encryption-push/" },
+          { type: "뉴스", name: "Tech Times", url: "https://www.techtimes.com/articles/332225/20261204/google-openai-anthropic-back-nsa-call-stronger-encryption-amid-ai-advances.htm" }
+        ]
+      }
+    ],
+    items: [],
+    review: { candidates: 7, passed: 1, note: "미스트랄 물리 모델은 Semafor 한 곳뿐이라 뺐어요. 메드젬마 2·몰모 3·프렐류드 9B는 집계 요약뿐이라 뺐어요. 엔비디아 네모트론은 전날 소식이고 날짜가 엇갈려 뺐어요. '모두의 AI' 15일 출시는 12.01~03 보도라 오늘 새 소식이 아니에요. 시간이 부족해 검증을 더 못 했어요." }
+  },
+  {
     date: "2026-12-03",
     lead: "<b>오픈AI</b>가 상시 개인 AI 비서 '닷츠'를 월 20달러 플러스 요금제로 넓혔어요.",
     glance: [
