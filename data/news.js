@@ -4,6 +4,14 @@
 // 11/20~21 항목은 예전 분류(tool/blade/beacon/format/mung)를 그대로 둡니다.
 window.NEWS = [
   {
+    date: "2026-12-10",
+    lead: "오늘은 검수를 통과한 새 AI 소식이 없어요.",
+    glance: [],
+    top: [],
+    items: [],
+    review: { candidates: 6, passed: 0, note: "후보(메타 뮤즈 엠버 1.1, 알리바바 Qwen4, 미스트랄 Devstral 2, 팔로알토-Applied Compute 인수, 코그니션 투자, 마이크로소프트 브래드 스미스 규제 발언)는 모두 모델 추적 사이트나 집계 글에만 나왔거나 12월 8~9일 소식이라 24시간 기준과 출처 기준을 통과하지 못했어요. 마감 시간이 촉박해 검색을 7회만 했어요." }
+  },
+  {
     date: "2026-12-09",
     lead: "오늘은 검수를 통과한 새 AI 소식이 없어요.",
     glance: [],
