@@ -4,6 +4,14 @@
 // 11/20~21 항목은 예전 분류(tool/blade/beacon/format/mung)를 그대로 둡니다.
 window.NEWS = [
   {
+    date: "2026-12-11",
+    lead: "오늘은 검수를 통과한 새 AI 소식이 없어요.",
+    glance: [],
+    top: [],
+    items: [],
+    review: { candidates: 3, passed: 0, note: "후보(구글 나노바나나 3, 엔비디아·마이크로소프트·오픈AI·노션의 Interoperable Context 표준, 오픈AI 소송)는 12월 7~9일 소식이거나 집계 사이트에만 나와 24시간 기준과 출처 기준을 통과하지 못했어요. 오픈AI·앤트로픽·구글 검색에서도 오늘 날짜로 확인되는 공식 발표를 찾지 못했어요. 마감 시간이 촉박해 검색을 4회만 했어요." }
+  },
+  {
     date: "2026-12-10",
     lead: "오늘은 검수를 통과한 새 AI 소식이 없어요.",
     glance: [],
