@@ -21,7 +21,7 @@ window.NEWS = [
           "GPT-6.3 아스트라는 ChatGPT와 Codex(코딩 에이전트)에서 Plus·Pro·Business·Edu·Enterprise 사용자에게 오늘부터 순차 제공되고, API에서는 <b>gpt-6.3-astra</b>라는 이름으로 쓸 수 있어요. 소리와 영상을 바로 받아들이는 입력을 처음 지원하고, <mark><b>24시간</b>짜리 '지속(Persistent) 모드'로 몇 시간~하루 넘게 일을 이어갈 수 있다</mark>고 해요.",
           "API 가격은 GPT-6.2 아스트라와 같은 입력 100만 토큰당 <b>$8</b>, 출력 <b>$40</b>이에요. 구독자는 같은 요금제에서 아스트라 사용량을 <b>3배</b>로 쓸 수 있고요."
         ],
-        caution: "코딩 벤치마크(Terminal-Bench 4.1)에서 경쟁 모델을 앞섰다는 건 오픈AI가 직접 낸 수치(회사 발표 기준)예요. 비교 대상 모델 이름은 매체마다 달라요(제미나이 4 네온·클로드 피블 5.2 vs 오퍼스 5.5). 사이버보안 위험 등급은 GPT-6.2와 같은 'Critical'이에요.",
+        caution: "코딩 벤치마크(Terminal-Bench 4.1)에서 경쟁 모델을 앞섰다는 건 오픈AI가 직접 낸 수치(회사 발표 기준)예요. 비교 대상 모델 이름은 매체마다 달라요(제미나이 4 네온·클로드 페이블 5.2 vs 오퍼스 5.5). 사이버보안 위험 등급은 GPT-6.2와 같은 'Critical'이에요.",
         use: "ChatGPT나 Codex 구독자라면 긴 코딩 작업을 맡겨 보고, 늘어난 한도로 얼마나 오래 돌아가는지 비교해 보세요.",
         orig: "OpenAI announces GPT-6.3 Astra after lukewarm reception to its previous model",
         verify: { level: "cross", note: "CNBC·Fortune·VentureBeat·MacRumors·Bloomberg가 12월 11일(미국)자로 같은 내용을 보도했고, AI타임스도 한국어로 다뤘어요. 오픈AI 공식 글은 직접 열어 보지 못했어요." },
