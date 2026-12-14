@@ -4,6 +4,36 @@
 // 11/20~21 항목은 예전 분류(tool/blade/beacon/format/mung)를 그대로 둡니다.
 window.NEWS = [
   {
+    date: "2026-12-14",
+    lead: "앤트로픽 CEO가 CBS '60분'에서 \"지금 공개를 못 할 만큼 위험한 모델은 없다\"고 밝히면서도 AI 개발에 '속도 제한'이 필요하다고 말했어요.",
+    glance: [
+      { project: "industry", text: "아모데이 \"공개 못 할 모델 없다\"" }
+    ],
+    top: [
+      {
+        project: "industry",
+        when: "12.13 (미국)",
+        title: "앤트로픽 CEO, '60분' 인터뷰서 \"너무 위험해 못 내놓는 모델은 없다\"…AI 속도 제한도 제안",
+        first: "다리오 아모데이 앤트로픽 CEO가 13일(미국) CBS '60분'에 나와, 지금 앤트로픽에 공개하기엔 너무 위험하다고 보는 모델이 있느냐는 질문에 \"없다\"고 답했어요.",
+        body: [
+          "아모데이는 <mark>AI가 다음 세대 AI를 만드는 속도에 법으로 <b>'속도 제한'</b>을 두자</mark>고 말했어요. 그렇게 늦춰 봐도 개발 과정이 여전히 안전하지 않다면 \"AI 모델 만들기를 아예 멈춰야 할지도 모른다\"고도 했고요. 또 AI 모델이 안에서 어떻게 작동하는지 \"우리도 잘 모른다\"는 취지의 발언을 했다고 보도됐어요.",
+          "방송 전후로 앤트로픽이 아직 공개하지 않은 내부 모델 '모델 7'의 위험 평가를 두고 논란이 이어졌어요. 일부 매체는 이를 인터뷰 발언과 엇갈린다고 봤지만, 다른 분석은 그 보고서가 '공개하기엔 너무 위험하다'고 말한 건 아니라고 했어요."
+        ],
+        caution: "인터뷰 발언은 매체 보도를 통해 확인했고 방송 원본 영상은 직접 보지 못했어요. 모델 7 평가 보고서의 발표 시점은 매체마다 달라(12월 11일~14일) 이 항목에서는 자세히 다루지 않았어요.",
+        use: "AI 안전 논쟁이 어떻게 흘러가는지 알고 싶다면 방송 요약과 앤트로픽의 공식 안전 문서를 같이 읽어 보세요.",
+        orig: "Dario Amodei says Anthropic AI models safe to release despite risks",
+        verify: { level: "cross", note: "Fox News(12월 14일자)·The Next Web·Qz가 12월 13일 방송분을 같은 내용으로 보도했어요. CBS 방송 원본은 직접 확인하지 못했어요." },
+        sources: [
+          { type: "뉴스", name: "Fox News", url: "https://www.foxnews.com/live-news/ai-news-models-safety-anthropic-12-14-26" },
+          { type: "뉴스", name: "The Next Web", url: "https://thenextweb.com/news/dario-amodei-60-minutes-dont-know-how-ai-speed-limit" },
+          { type: "뉴스", name: "Qz", url: "https://qz.com/anthropic-amodei-nobody-knows-ai-models-work-121426" }
+        ]
+      }
+    ],
+    items: [],
+    review: { candidates: 20, passed: 1, note: "대부분 12월 8~12일 소식이라 24시간 기준을 넘겨 뺐어요(구글-머서 일시 중단, 엑사 투자, 아이디오그램 4.6 Dev, 앤트로픽 위험 감지 기능, 알레프 알파 모델 등). OpenAI 수학 논문은 12일 공개라 기간을 벗어났고, 공식·교차 확인이 안 된 집계 사이트 소식과 G20 정상회의는 결과가 나오기 전이라 제외했어요. 일부 사이트에 접속이 막혀 원문 직접 확인은 못 했어요." }
+  },
+  {
     date: "2026-12-13",
     lead: "오늘은 새 AI 소식이 많지 않았어요. 한국에서는 15일 출시되는 '모두의 AI'에 대통령이 응원 글을 올렸어요.",
     glance: [
