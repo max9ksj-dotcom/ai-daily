@@ -4,6 +4,115 @@
 // 11/20~21 항목은 예전 분류(tool/blade/beacon/format/mung)를 그대로 둡니다.
 window.NEWS = [
   {
+    date: "2026-12-15",
+    lead: "한국 정부의 무료 AI '모두의 AI'가 오늘 아침 출시됐고, 구글은 새 제미나이 에이전트를, 오픈AI는 목소리로 맥을 조종하는 '스카이다이브'를 내놨어요.",
+    glance: [
+      { project: "industry", text: "'모두의 AI' 오늘 10시 출시" },
+      { project: "product", text: "구글 제미나이 에이전트 무료 공개" },
+      { project: "product", text: "챗GPT, 음성으로 맥 조종" },
+      { project: "model", text: "딥시크 V4.1 플래시 업그레이드" },
+      { project: "industry", text: "엔비디아, 中에 일부 칩 출하 중단" },
+      { project: "industry", text: "클라우드플레어 AI 컴퓨팅 10조 계약" }
+    ],
+    top: [
+      {
+        project: "industry",
+        when: "12.15",
+        title: "전 국민 무료 AI '모두의 AI' 오늘 오전 10시 출시",
+        first: "과기정통부와 SK텔레콤·카카오·KT가 15일 오전 10시 '모두의 AI'를 정식 출시했어요.",
+        body: [
+          "SK텔레콤은 <b>에이닷올</b>(전화·문자로도 이용), 카카오는 <b>톡톡박사</b>(카카오톡 안에서 사용), KT는 <b>이음큐브</b>(TV 등)를 같은 브랜드로 내놨어요. <mark>기본 기능은 <b>무료</b></mark>이고, 공공 증명서 발급·정부 혜택 안내·KTX 예매 같은 기능을 지원해요. 정부는 내년에만 <b>2500억 원</b>을 투입할 계획이라고 보도됐어요.",
+          "과기정통부는 15일부터 30일까지 16일간 국민체험단을 운영해 의견을 반영한다고 해요. SBS는 출시 첫날 \"곧잘 답하지만 맥락을 잘 이해하지 못한다\"는 평가를 전했어요."
+        ],
+        caution: "KTX 예매는 SKT·카카오만 가능하고 KT는 조회만 된다는 보도가 있어요. 서비스마다 기능 차이가 있을 수 있어요.",
+        use: "카카오톡에서 톡톡박사를 열어, 평소 쓰던 AI와 같은 질문을 던져 한국어 답변을 비교해 보세요.",
+        orig: "'모두의 AI' 오늘 출시‥누구나 쉽게 무료로",
+        verify: { level: "official", note: "정책브리핑(korea.kr)의 정부 발표와 MBC·노컷뉴스·SBS 보도를 확인했어요. 모두 12월 15일자예요." },
+        sources: [
+          { type: "공식", name: "정책브리핑 korea.kr", url: "https://www.korea.kr/news/policyNewsView.do?newsId=148977036" },
+          { type: "뉴스", name: "MBC", url: "https://imnews.imbc.com/replay/2026/nwtoday/article/10000567_37012.html" },
+          { type: "뉴스", name: "노컷뉴스", url: "https://www.nocutnews.co.kr/news/6621562" },
+          { type: "뉴스", name: "SBS", url: "https://news.sbs.co.kr/news/endPage.do?news_id=N1008894496" }
+        ]
+      },
+      {
+        project: "product",
+        when: "12.14 (미국)",
+        title: "구글, 새 '제미나이 에이전트' 무료 공개…한국도 포함",
+        first: "구글이 14일 새 제미나이 에이전트를 내놨고, 미국·캐나다·호주·한국에서 무료로 순차 제공해요.",
+        body: [
+          "에이전트(사용자 대신 일을 처리하는 AI)는 하나의 대화 안에서 일을 맡기면 백그라운드로 작업해요. CNBC에 따르면 전화 걸기, 온라인 쇼핑, 가격 추적, 웹사이트 로그인을 할 수 있고, 메일·캘린더 같은 연결된 앱에서 정보를 먼저 알려줘요.",
+          "<mark>안드로이드·iOS·웹·macOS·윈도우에서 쓸 수 있고</mark>, 더 많은 나라는 내년 초 확대돼요. 제미나이 라이브도 70개 이상 언어에서 같은 날 업그레이드됐다고 구글이 밝혔어요."
+        ],
+        caution: "무료는 사용 한도가 있고, 정확한 횟수는 공개되지 않았어요. 롤아웃은 며칠에 걸쳐 단계적으로 진행돼요.",
+        use: "제미나이 앱에서 에이전트가 켜져 있는지 확인하고, 자료 정리나 가격 비교처럼 위험이 낮은 일부터 맡겨 보세요.",
+        orig: "Google introduces the new proactive Gemini agent",
+        verify: { level: "official", note: "구글 공식 블로그(blog.google)의 12월 14일 발표를 직접 확인했고, CNBC 12월 14일자 보도로 기능을 보완했어요." },
+        sources: [
+          { type: "공식", name: "Google 블로그", url: "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/" },
+          { type: "뉴스", name: "CNBC", url: "https://www.cnbc.com/2026/12/14/google-gemini-ai-agent-redesign.html" }
+        ]
+      },
+      {
+        project: "product",
+        when: "12.14 (미국)",
+        title: "오픈AI '스카이다이브'…챗GPT가 목소리로 맥을 실시간 조종",
+        first: "오픈AI가 14일 챗GPT 맥 앱에서 음성·텍스트로 클릭·입력·앱 전환을 대신하는 '스카이다이브'를 내놨어요.",
+        body: [
+          "예전 컴퓨터 사용 기능은 화면을 캡처해 보내고 기다렸지만, 스카이다이브는 <b>실시간 화면 영상</b>과 음성을 모델에 바로 줘요. <mark>오픈AI는 기존 기능보다 10배 넘게 빠르다</mark>고 밝혔고, OSWorld 2.1 평균 작업 시간이 약 11분에서 약 2분으로 줄었다고 해요.",
+          "ChatGPT Pro(EEA·영국·스위스 제외)와 Business Premium 사용자부터 제공되고, 윈도우는 날짜 없이 예정이에요. 화면 영상과 마이크 음성은 저장하지 않는다고 회사가 밝혔어요."
+        ],
+        caution: "속도 수치는 회사 발표 기준이고, 비교 대상도 오픈AI의 이전 도구예요. 독립 검증은 아직 없어요. 일부 매체는 Plus도 쓸 수 있다고 썼지만 공식 목록에는 없어요.",
+        orig: "Meet Skydive: Use your computer at the speed of thought",
+        verify: { level: "cross", note: "오픈AI 개발자 커뮤니티 공지 게시물과 TNW(12월 14~15일자), 알자지라(12월 15일자)가 같은 내용을 보도했어요." },
+        sources: [
+          { type: "공식", name: "OpenAI 개발자 커뮤니티", url: "https://community.openai.com/t/meet-skydive-use-your-computer-at-the-speed-of-thought/1431315" },
+          { type: "뉴스", name: "The Next Web", url: "https://thenextweb.com/news/openai-skydive-chatgpt-mac-computer-use-voice" },
+          { type: "뉴스", name: "Al Jazeera", url: "https://www.aljazeera.com/economy/2026/12/15/openai-launches-ai-interface-for-controlling-computer-by-voice" }
+        ]
+      }
+    ],
+    items: [
+      {
+        project: "model",
+        when: "12.14",
+        title: "딥시크, V4.1 플래시 업그레이드…엔비디아·화웨이 칩으로 함께 학습",
+        body: ["딥시크가 14일 <b>V4.1-Flash-1214</b>를 공개했고, 엔비디아 GPU와 화웨이 <b>어센드 950DT</b>로 함께 학습했다고 밝혔어요. 여러 도구를 한꺼번에 호출해 에이전트 작업이 이전보다 빨라졌고, API 가격과 호출 방식은 그대로예요.", "벤치마크와 칩 관련 내용은 딥시크 발표 기준이고, 칩별 비중은 공개되지 않았어요."],
+        orig: "DeepSeek upgrades Flash AI model trained on Nvidia, Huawei chips",
+        verify: { level: "cross", note: "Qz와 Seeking Alpha가 12월 14일 같은 내용을 보도했어요. 딥시크 공식 변경 기록은 직접 열지 못했어요." },
+        sources: [
+          { type: "뉴스", name: "Qz", url: "https://qz.com/deepseek-flash-model-nvidia-huawei-chips-121426" },
+          { type: "뉴스", name: "Seeking Alpha", url: "https://seekingalpha.com/news/4682210-deepseek-launches-new-ai-model-jointly-trained-on-nvidia-huawei-chips" }
+        ]
+      },
+      {
+        project: "industry",
+        when: "12.15",
+        title: "[보도] 엔비디아, 중국 고객에 미국 규정 준수 AI 칩 4종 출하 중단 통보",
+        body: ["로이터가 익명 소식통 2명을 인용해, 엔비디아가 L20, RTX Pro 5000, RTX Pro 6000D 등 <b>4개 제품</b> 출하를 멈추라고 중국 고객에 알렸다고 보도했어요. 미국 수출 규정상 팔 수 있는 제품이라 이례적이에요.", "중단 이유와 기간은 알려지지 않았고, 엔비디아의 공식 입장은 확인되지 않았어요."],
+        orig: "Nvidia halts China shipments of AI chips that comply with US export rules, sources say",
+        verify: { level: "cross", note: "로이터 보도(야후 파이낸스 전재)와 The Next Web이 12월 15일 같은 내용을 전했어요." },
+        sources: [
+          { type: "뉴스", name: "Reuters (Yahoo Finance)", url: "https://finance.yahoo.com/technology/ai/articles/exclusive-nvidia-halts-china-shipments-050918960.html" },
+          { type: "뉴스", name: "The Next Web", url: "https://thenextweb.com/news/nvidia-stops-china-ai-chip-shipments" }
+        ]
+      },
+      {
+        project: "industry",
+        when: "12.14 (미국)",
+        title: "클라우드플레어, 미국 AI 기업과 86억 달러 컴퓨팅 계약",
+        body: ["클라우드플레어가 이름을 밝히지 않은 미국 AI 기업과 7년짜리 <b>86억 달러</b>(약 12조 원) 넘는 계약을 맺었어요. AI 에이전트용 CPU 인프라를 한 고객 전용으로 쓰게 하는 첫 계약이고, 2027년 말까지 구축할 계획이에요.", "고객 이름은 공개되지 않았어요. 매출 전망 영향은 매체마다 설명이 달라요."],
+        orig: "Cloudflare Signs $8.6 Billion AI Computing Deal With Leading US Lab",
+        verify: { level: "official", note: "클라우드플레어의 SEC 8-K 공시(12월 14일)와 블룸버그 보도를 확인했어요." },
+        sources: [
+          { type: "공식", name: "SEC 8-K", url: "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000063/net8k12142026exhibit991.htm" },
+          { type: "뉴스", name: "Bloomberg", url: "https://www.bloomberg.com/news/articles/2026-12-14/cloudflare-signs-8-6-billion-computing-deal-with-major-ai-lab" }
+        ]
+      }
+    ],
+    review: { candidates: 16, passed: 6, note: "아이디어 후보 중 퍼플렉시티 투자 유치·올퍼퍼스 투자 등은 신뢰 매체 교차 확인이 안 됐고, 미 상원 프런티어 모델 법안은 신뢰 매체가 1곳뿐이라 뺐어요. 12월 9~11일 소식(GPT-6.3 아스트라, 앤트로픽 암호 제한 등)은 24시간을 넘겨 제외했어요." }
+  },
+  {
     date: "2026-12-14",
     lead: "앤트로픽 CEO가 CBS '60분'에서 \"지금 공개를 못 할 만큼 위험한 모델은 없다\"고 밝히면서도 AI 개발에 '속도 제한'이 필요하다고 말했어요.",
     glance: [
