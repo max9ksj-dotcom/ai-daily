@@ -4,6 +4,91 @@
 // 11/20~21 항목은 예전 분류(tool/blade/beacon/format/mung)를 그대로 둡니다.
 window.NEWS = [
   {
+    date: "2026-12-16",
+    lead: "오픈AI가 AI 전담 연방 기관 설립을 정부에 제안했고, 트럼프는 G20에서 '중국과 함께라면 AI 안전장치 가능'이라고 말했어요. 구글은 음악 AI 라이리아 4를 내놨어요.",
+    glance: [
+      { project: "industry", text: "오픈AI, AI 전담 연방 기관 제안" },
+      { project: "industry", text: "트럼프 \"중국과 함께면 AI 규제 가능\"" },
+      { project: "model", text: "구글 음악 AI 라이리아 4 공개" },
+      { project: "model", text: "엔비디아 네모트론 3.5 디시전 공개" }
+    ],
+    top: [
+      {
+        project: "industry",
+        when: "12.15 (미국)",
+        title: "오픈AI 알트먼·브록먼, 'AI 전담 연방 기관' 만들자고 워싱턴에 제안",
+        first: "샘 올트먼과 그렉 브록먼이 15일 워싱턴을 찾아 AI를 감독하는 새 연방 기관을 만들자고 제안했어요.",
+        body: [
+          "오픈AI가 낸 메모에 따르면 이 기관은 <mark>가장 강력한 AI의 능력에 한도를 정하고</mark>, 직접 또는 외부 전문가를 통해 AI 개발 현장을 검사할 권한을 가져요. 개발사는 안전 점검(체크포인트)을 통과해야 다음 단계로 넘어갈 수 있어요. 여러 나라가 같은 안전 기준을 쓰도록 돕는 국제 기구와 함께 일하는 구상도 담겼어요.",
+          "이건 어디까지나 <b>회사의 제안</b>이에요. 관련 법안이나 정부의 공식 반응은 아직 보도되지 않았어요."
+        ],
+        caution: "일부 정리 사이트에는 '면허제', '데이터센터 실시간 감시' 같은 내용이 있지만 The Hill 등에서는 확인되지 않아 뺐어요.",
+        use: "AI 규제가 앞으로 개발자에게 어떤 점검 절차를 요구할지 흐름을 알아 두면 좋아요.",
+        orig: "OpenAI pitches new federal AI safety agency, international panel",
+        verify: { level: "cross", note: "The Hill와 Yahoo(AP 계열) 보도가 12월 15일자로 같은 내용을 전했어요. 원문 페이지는 접속이 막혀 검색 결과 요약으로 확인했어요." },
+        sources: [
+          { type: "뉴스", name: "The Hill", url: "https://thehill.com/policy/technology/6282694-openai-proposes-federal-ai-agency/" },
+          { type: "뉴스", name: "Yahoo Finance", url: "https://ca.finance.yahoo.com/news/openais-leaders-pushing-federal-agency-152700145.html" }
+        ]
+      },
+      {
+        project: "industry",
+        when: "12.15 (미국)",
+        title: "트럼프 \"AI 안전장치 논의 열려 있지만 세계 단일 규제는 반대\"",
+        first: "트럼프 대통령이 G20 마무리 자리에서 AI 규제에 대해 한발 물러선 발언을 했어요.",
+        body: [
+          "트럼프는 \"어느 정도 규제가 필요할 수 있다\"고 말했어요. 다만 <mark>중국도 안전장치를 도입한다면 미국도 하겠다</mark>는 조건을 달았고, 전 세계를 아우르는 규제 체제는 \"전적으로 반대\"한다고 밝혔어요.",
+          "분석에 따르면 최종 선언문에는 공동 AI 규제 기구가 담기지 않았고, 다음 단계는 각국 정부에 맡겨졌어요. 핀란드 대통령은 \"AI 재앙\" 가능성을 경고했어요."
+        ],
+        caution: "초기 보도라 중국 측 반응은 아직 없고, 매체마다 최종 선언문 내용 설명이 조금 달라요.",
+        orig: "Trump says he's open to AI guardrail talks but rejects establishing broad global regulation",
+        verify: { level: "cross", note: "Yahoo, 코리아중앙데일리, 프리말레이시아투데이가 12월 15~16일자로 같은 발언을 보도했어요. 원문은 접속이 막혀 검색 결과 요약으로 확인했어요." },
+        sources: [
+          { type: "뉴스", name: "Yahoo News", url: "https://www.yahoo.com/news/politics/articles/trump-says-open-regulation-ai-215926483.html" },
+          { type: "뉴스", name: "Korea JoongAng Daily", url: "https://www.koreajoongangdaily.com/world/trump-says-hes-open-to-ai-guardrail-talks-but-rejects-establishing-broad-global-regulation/13025546" },
+          { type: "뉴스", name: "Free Malaysia Today", url: "https://www.freemalaysiatoday.com/category/world/2026/12/16/trump-open-to-ai-guardrails-but-only-with-china-as-other-leaders-voice-concerns" }
+        ]
+      },
+      {
+        project: "model",
+        when: "12.15 (미국)",
+        title: "구글 딥마인드, 음악 AI '라이리아 4' 공개…곡 일부만 골라 고칠 수 있어요",
+        first: "구글이 곡을 만들고 부분만 다시 고칠 수 있는 음악 모델 라이리아 4를 15일 내놨어요.",
+        body: [
+          "라이리아 4는 오디오를 만들기 전에 템포·악기·가사·구간을 담은 <b>곡 설계도</b>를 먼저 짜요. 덕분에 <mark>전체를 다시 만들지 않고 드럼이나 보컬 같은 파트만 바꿀 수</mark> 있어요. 내 녹음을 바탕으로 곡을 만들 수도 있어요.",
+          "Flow Music, Gemini API, AI 스튜디오, 제미나이 앱(AI 울트라 구독자)에서 쓸 수 있고, 결과물에는 SynthID 워터마크가 들어가요."
+        ],
+        caution: "가격은 보도마다 달라요(한 곳은 API 요청당 0.10달러, 다른 곳은 가격 미공개). 최대 5분·48kHz라는 수치는 한 매체 보도예요.",
+        use: "Gemini API로 내 앱 배경음악을 만들어 보세요.",
+        orig: "Lyria 4: Evolving music generation into co-production",
+        verify: { level: "official", note: "구글 공식 블로그 글(검색 결과로 확인)과 Neowin 보도로 12월 15일 발표를 확인했어요. 원문 접속이 막혀 세부는 검색 요약 기준이에요." },
+        sources: [
+          { type: "공식", name: "Google 블로그", url: "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/" },
+          { type: "뉴스", name: "Neowin", url: "https://www.neowin.net/news/google-announces-lyria-4-with-longer-music-generation-and-more-granular-editing-controls/" }
+        ]
+      }
+    ],
+    items: [
+      {
+        project: "model",
+        when: "12.15 (미국)",
+        title: "엔비디아, 에이전트용 80억 파라미터 '네모트론 3.5 디시전' 공개",
+        body: [
+          "글을 쓰는 대신 상황·질문·선택지를 받아 <b>각 선택지가 정답일 확률</b>을 한 번에 돌려주는 오픈 모델이에요. 요청 분류나 실행 전 점검에 쓰이고, 가중치는 허깅페이스에 공개됐어요.",
+          "엔비디아는 추론 모델 기준선이 메시지당 14.2초 걸린 점검을 <b>0.48초</b>에 끝냈다고 밝혔어요(회사 발표 기준)."
+        ],
+        use: "고객 문의 자동 분류 같은 에이전트의 '갈림길 판단'에 가볍게 붙여 볼 수 있어요.",
+        orig: "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents",
+        verify: { level: "official", note: "엔비디아 개발자 블로그와 공식 X 계정(12월 15일), AI타임스 보도를 검색 결과로 확인했어요." },
+        sources: [
+          { type: "공식", name: "NVIDIA 개발자 블로그", url: "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/" },
+          { type: "뉴스", name: "AI타임스", url: "https://www.aitimes.com/news/articleView.html?idxno=218520" }
+        ]
+      }
+    ],
+    review: { candidates: 16, passed: 4, note: "오라클 대출 속 엔비디아(세마포 단독 보도, 로이터도 미확인), 국방부 500억 달러 요청(워싱턴포스트 원문·교차 확인 부족), 시트릭스 AI 에이전트 공격(단일 출처), 제미나이 디시전 2(단일 출처)는 뺐어요. 오래된 소식과 집계 사이트 글도 제외했어요. 대부분 사이트 원문 접속이 막혀 검색 결과로 검증했어요." }
+  },
+  {
     date: "2026-12-15",
     lead: "한국 정부의 무료 AI '모두의 AI'가 오늘 아침 출시됐고, 구글은 새 제미나이 에이전트를, 오픈AI는 목소리로 맥을 조종하는 '스카이다이브'를 내놨어요.",
     glance: [
