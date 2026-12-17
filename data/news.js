@@ -4,6 +4,106 @@
 // 11/20~21 항목은 예전 분류(tool/blade/beacon/format/mung)를 그대로 둡니다.
 window.NEWS = [
   {
+    date: "2026-12-17",
+    lead: "로봇 AI 스타트업 피지컬 인텔리전스가 15억 달러를 모으며 새 모델 π1을 냈고, 구글은 듣는 중에도 말하는 음성 AI를, 메타는 30초 영상 AI를 내놨어요.",
+    glance: [
+      { project: "research", text: "로봇 AI π1 공개, 1.5조원대 투자" },
+      { project: "model", text: "구글 '라이브 듀플렉스 1' 공개" },
+      { project: "model", text: "메타 뮤즈 비디오 2, 30초 영상" },
+      { project: "industry", text: "코그니션, 보안회사 젤릭 인수" },
+      { project: "industry", text: "사이에라, 10억 달러 투자 유치" }
+    ],
+    top: [
+      {
+        project: "research",
+        also: ["industry"],
+        when: "12.16 (미국)",
+        title: "피지컬 인텔리전스, 로봇 AI 'π1' 공개…15억 달러 투자도 유치",
+        first: "로봇용 AI를 만드는 피지컬 인텔리전스가 새 모델 π1(파이원)을 내놓고 15억 달러 넘는 투자를 받았다고 알려졌어요.",
+        body: [
+          "π1은 로봇이 여러 단계로 이어지는 긴 작업을 계획하고 정밀하게 움직이도록 돕는 <b>로봇 파운데이션 모델</b>(여러 로봇에 두루 쓰는 기본 AI)이에요. 회사 설명으로는 로봇이 한 번에 <mark>약 6분 53초 동안 스스로 일할 수 있어요</mark>. 이전 모델 π0.7은 <b>39초</b>였어요.",
+          "투자는 Avenir와 Lux Capital이 이끌었고 기업가치는 약 <b>206억 달러</b>라고 보도됐어요. 모델은 API 베타로 제공되고, 신청한 파트너가 먼저 써볼 수 있어요."
+        ],
+        caution: "투자 금액·가치는 로이터 등이 취재원을 인용한 보도이고 회사 공식 확인은 확인하지 못했어요. 작업 시간 수치는 회사 발표 기준이에요. 모델 이름 표기(π1/Pi 1)도 매체마다 달라요.",
+        use: "로봇 AI가 '몇 초짜리 동작'에서 '몇 분짜리 일'로 넘어가는 흐름을 알아 두면 좋아요.",
+        orig: "Physical Intelligence launches new model after raising $1.5 billion in new round",
+        verify: { level: "cross", note: "SiliconANGLE(12월 16일자), 로이터를 인용한 NewsBreak, 서울경제 영문판(12월 17일자)이 같은 내용을 보도했어요. 회사 원문은 직접 열지 못했어요." },
+        sources: [
+          { type: "뉴스", name: "SiliconANGLE", url: "https://siliconangle.com/2026/12/16/physical-intelligence-a-startup-building-ai-brains-for-real-world-robots-raises-1-5b-in-funding/" },
+          { type: "뉴스", name: "Reuters (NewsBreak 전재)", url: "https://www.newsbreak.com/reuters-555486/5074383575287-physical-intelligence-launches-new-model-after-raising-1-5-billion-in-new-round-source-says" },
+          { type: "뉴스", name: "Seoul Economic Daily", url: "https://en.sedaily.com/world/2026/12/17/us-startups-ai-robot-model-boosts-performance-tenfold" }
+        ]
+      },
+      {
+        project: "model",
+        when: "12.16 (미국)",
+        title: "구글, 듣는 중에도 말하는 음성 AI '제미나이 라이브 듀플렉스 1' 공개",
+        first: "구글이 사용자가 말하는 동안에도 동시에 듣고 말하는 음성·영상 모델을 개발자용으로 내놨어요.",
+        body: [
+          "보통 음성 AI는 내가 말을 끝낼 때까지 기다렸다가 답해요. 듀플렉스 1은 <b>전이중(full-duplex, 전화처럼 동시에 듣고 말하기)</b> 방식이라 내가 \"응\", \"그렇구나\" 하고 맞장구를 쳐도 <mark>말을 끊지 않고 이어가요</mark>. 필요하면 AI가 먼저 끼어들 수도 있고, 영상도 같이 이해해요.",
+          "개발자 문서(Gemini API)에 설명이 올라와 있고 베타예요. 구글이 밝힌 맞장구 처리 점수는 97.0점으로, 기존 턴제 모델(53.6점)보다 높았어요."
+        ],
+        caution: "점수는 구글 자체 테스트 결과(회사 발표 기준)예요. 한 외부 테스트에서는 AI가 너무 일찍 끼어드는 경우도 있었다고 해요.",
+        use: "Gemini API 문서에서 시스템 지시문으로 맞장구·끼어들기 방식을 조절해 볼 수 있어요.",
+        orig: "Full-duplex audio and video with Gemini Live Duplex 1",
+        verify: { level: "official", note: "구글 AI 스튜디오의 공식 개발자 문서에서 모델 설명을 확인했고, 여러 매체가 12월 16일자로 발표를 보도했어요(검색 결과 요약으로 확인)." },
+        sources: [
+          { type: "공식", name: "Google AI Studio 문서", url: "https://aistudio.google.com/docs/live-api/duplex" }
+        ]
+      },
+      {
+        project: "model",
+        when: "12.16 (미국)",
+        title: "메타, 영상 AI '뮤즈 비디오 2'와 '뮤즈 이미지 2' 공개…소리 있는 30초 영상",
+        first: "메타가 새 영상·이미지 생성 모델을 함께 내놨고, 영상은 한 번에 최대 30초까지 만들어요.",
+        body: [
+          "뮤즈 비디오 2는 화면에 맞춰 <b>소리도 함께</b> 만든 4~30초 클립을 한 번에 만들어요. 여러 장면이 필요하면 <mark>장면별 클립을 이어 붙여 긴 영상</mark>으로 만들어 줘요. 이미지 모델 뮤즈 이미지 2는 WhatsApp·메신저·인스타 DM의 이미지 생성에도 쓰여요.",
+          "보도에 따르면 API 가격은 영상 초당 0.08달러(30초 2.40달러), 이미지 장당 0.01달러예요."
+        ],
+        caution: "가격과 해상도(720p 여부)는 매체마다 설명이 달라요. 벤처비트의 '최고 점수' 평가도 순위 기준에 따라 달라질 수 있어요. 메타 원문은 직접 확인하지 못했어요.",
+        orig: "Meta's Muse Video 2 overtakes Google as the highest scoring AI video model globally",
+        verify: { level: "cross", note: "VentureBeat와 Seeking Alpha가 12월 16일자로 같은 출시를 보도했어요. AI타임스도 같은 날 보도한 것으로 검색에서 확인했어요." },
+        sources: [
+          { type: "뉴스", name: "VentureBeat", url: "https://venturebeat.com/technology/metas-muse-video-2-overtakes-google-as-the-highest-scoring-ai-video-model-globally-offering-30-second-clips-for-2-40" },
+          { type: "뉴스", name: "Seeking Alpha", url: "https://seekingalpha.com/news/4683626-meta-rolls-out-muse-video-2-and-muse-image-2-models" }
+        ]
+      }
+    ],
+    items: [
+      {
+        project: "industry",
+        when: "12.16 (미국)",
+        title: "코그니션, 보안 기업 젤릭 인수…두 달 새 두 번째 보안 인수",
+        body: [
+          "AI 개발자 '데빈'을 만든 코그니션이 <b>젤릭(Zellic)</b>과 이 회사에서 갈라져 나온 보안 에이전트 <b>V12</b>를 인수했어요. 인수 금액은 공개되지 않았어요.",
+          "V12는 데빈의 보안 기능(모의 해킹 서비스 '데빈 레드티밍')에 쓰일 예정이에요. 젤릭의 기존 암호화폐 감사 사업이 계속될지는 아직 밝혀지지 않았어요."
+        ],
+        orig: "Cognition acquires Zellic, its second cyber acquisition in as many months",
+        verify: { level: "cross", note: "TechCrunch와 Dealroom이 12월 16일자로 같은 내용을 보도했어요." },
+        sources: [
+          { type: "뉴스", name: "TechCrunch", url: "https://techcrunch.com/2026/12/16/cognition-acquires-zellic-its-second-cyber-acquisition-in-as-many-months/" },
+          { type: "뉴스", name: "Dealroom", url: "https://dealroom.co/news/182586-cognition-buys-security-firm-zellic-in-second-cyber-deal-in-two-months/" }
+        ]
+      },
+      {
+        project: "industry",
+        when: "12.16 (미국)",
+        title: "데이터 보안 기업 사이에라, 10억 달러 투자…가치 200억 달러",
+        body: [
+          "AI 에이전트 시대의 기업 데이터 보안을 만드는 <b>사이에라(Cyera)</b>가 <b>10억 달러</b> 규모 시리즈 H를 유치했어요. 기업가치는 약 <b>200억 달러</b>로, 6월(120억 달러)보다 약 67% 올랐어요.",
+          "Cyberstarts가 투자를 이끌었고, 조달 자금은 연구개발·해외 확장·인수에 쓸 계획이에요."
+        ],
+        orig: "Cyera Raises $1 Billion to Deliver the Intelligent Platform Needed to Secure the Agentic Enterprise",
+        verify: { level: "official", note: "사이에라 공식 보도자료를 확인했고, Dealroom 등도 12월 16일자로 같은 내용을 보도했어요." },
+        sources: [
+          { type: "공식", name: "Cyera 보도자료", url: "https://www.cyera.com/press-releases/cyera-raises-1-billion-to-deliver-the-intelligent-platform-needed-to-secure-the-agentic-enterprise" },
+          { type: "뉴스", name: "Dealroom", url: "https://dealroom.co/news/182471-cyera-raises-1b-at-20b-valuation-now-israel-s-no-2-startup/" }
+        ]
+      }
+    ],
+    review: { candidates: 16, passed: 5, note: "알리바바 해피오이스터 1.5(12/15), 네이버 버드(12/16 오전), 클로드 코드 음성(12/15 미국)은 24시간이 지나 뺐어요. 리플릿의 클라인 인수, 구글 FTC 10억 달러 합의, 앤트로픽 170억 달러 대출, 주 검찰총장 소송은 집계 글에만 있고 신뢰 매체 확인이 안 돼 뺐어요." }
+  },
+  {
     date: "2026-12-16",
     lead: "오픈AI가 AI 전담 연방 기관 설립을 정부에 제안했고, 트럼프는 G20에서 '중국과 함께라면 AI 안전장치 가능'이라고 말했어요. 구글은 음악 AI 라이리아 4를 내놨어요.",
     glance: [
