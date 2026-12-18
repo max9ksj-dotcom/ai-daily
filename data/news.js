@@ -4,6 +4,39 @@
 // 11/20~21 항목은 예전 분류(tool/blade/beacon/format/mung)를 그대로 둡니다.
 window.NEWS = [
   {
+    date: "2026-12-18",
+    lead: "프랑스 미스트랄이 노트북·단일 GPU급부터 대형까지, 딥시크와 거의 비슷한 점수의 오픈 모델 2종을 엔비디아와 함께 내놨어요.",
+    glance: [
+      { project: "model", text: "미스트랄 5 플래시·나노 오픈 공개" }
+    ],
+    top: [
+      {
+        project: "model",
+        also: ["industry"],
+        when: "12.17 (미국)",
+        title: "미스트랄, 엔비디아와 만든 오픈 모델 '미스트랄 5 플래시'·'나노' 프리뷰 공개",
+        first: "미스트랄 AI가 누구나 내려받을 수 있는 오픈 웨이트 모델 2종을 내놨고, 중국 오픈 모델과 거의 비슷한 점수를 냈다고 해요.",
+        body: [
+          "<b>미스트랄 5 나노</b>는 전체 약 <b>950억</b> 파라미터 중 실제 계산에 쓰는 건 약 <b>70억</b>인 MoE(전문가 여러 개 중 일부만 골라 쓰는 구조) 모델이에요. <mark>GPU 한 장(H100급)으로 돌릴 수 있다</mark>고 해요. <b>미스트랄 5 플래시</b>는 약 <b>4,220억</b> 파라미터(활성 약 240억)의 큰 모델이라 여러 GPU가 필요해요. 둘 다 컨텍스트(한 번에 읽는 글 길이)가 <b>100만 토큰</b>이에요.",
+          "독립 평가 기관 아티피셜 애널리시스에서 플래시는 지능 지수 약 <b>40점</b>으로 오픈 모델 3위, 딥시크 최신판과 1점 안팎 차이라고 보도됐어요. 가중치는 허깅페이스에서 받을 수 있어요. 라이선스는 수정된 MIT 방식이라 대부분 무료지만, 호스팅 서비스나 큰 기업은 제한이 있어요."
+        ],
+        caution: "'프리뷰'라서 최종판은 달라질 수 있어요. 성능·안전성 주장은 대부분 회사 발표 기준이고, 순위는 아티피셜 애널리시스 점수예요. 완전한 오픈소스가 아니라 '오픈 웨이트'예요. 매체마다 '플래시 5/5 플래시'로 이름 표기가 달라요.",
+        use: "나노는 GPU 한 장이면 돌아가니, 허깅페이스에서 받아 로컬 에이전트·코딩 실험에 써볼 수 있어요.",
+        orig: "Mistral takes aim at China's open AI dominance with two new models",
+        verify: { level: "cross", note: "TechCrunch(12월 17일자), VentureBeat, The Next Web, AI타임스(12월 18일자)가 같은 내용을 보도했고, 미스트랄 공식 페이지·문서가 검색에서 확인됐어요. 공식 페이지는 접속이 막혀 직접 열진 못했어요." },
+        sources: [
+          { type: "공식", name: "Mistral 5. Nano and Flash", url: "https://mistral.ai/news/mistral-5/" },
+          { type: "뉴스", name: "TechCrunch", url: "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/" },
+          { type: "뉴스", name: "VentureBeat", url: "https://venturebeat.com/technology/mistral-5-surprises-with-nano-and-flash-models-that-outperform-its-prior-flagship-at-1-11-to-2-5-the-size-and-nano-runs-on-a-single-gpu" },
+          { type: "뉴스", name: "The Next Web", url: "https://thenextweb.com/news/mistral-5-nano-flash-open-weight-nvidia" },
+          { type: "뉴스", name: "AI타임스", url: "https://www.aitimes.com/news/articleView.html?idxno=218599" }
+        ]
+      }
+    ],
+    items: [],
+    review: { candidates: 14, passed: 1, note: "미스트랄 5만 통과. 싱킹머신즈 '잉클링 인터랙션'·앤트로픽 음성/Conjectures·메타 뮤즈 보이스는 공식·두 번째 신뢰 매체 확인 실패, 알리바바 해피오이스터 1.5·구글 제미나이 에이전트·앤트로픽 170억 달러 대출 협상·딥시크 업데이트는 24시간 밖이거나 날짜·출처 확인 부족으로 뺐어요." }
+  },
+  {
     date: "2026-12-17",
     lead: "로봇 AI 스타트업 피지컬 인텔리전스가 15억 달러를 모으며 새 모델 π1을 냈고, 구글은 듣는 중에도 말하는 음성 AI를, 메타는 30초 영상 AI를 내놨어요.",
     glance: [
