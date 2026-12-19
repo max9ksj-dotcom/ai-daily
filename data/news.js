@@ -4,6 +4,93 @@
 // 11/20~21 항목은 예전 분류(tool/blade/beacon/format/mung)를 그대로 둡니다.
 window.NEWS = [
   {
+    date: "2026-12-19",
+    lead: "구글이 가격은 그대로, 성능은 올린 '제미나이 헬륨'을 내놨고, 오픈AI는 영상까지 보며 말하는 음성 AI를, 앤트로픽은 다음 오퍼스의 AI 연구 지원 제한을 발표했어요.",
+    glance: [
+      { project: "model", text: "구글 제미나이 헬륨 출시" },
+      { project: "model", text: "오픈AI GPT-라이브 1.2 공개" },
+      { project: "industry", text: "앤트로픽, 사전학습 연구 지원 차단" },
+      { project: "model", text: "메타 뮤즈 글리머 1.5 오픈 공개" }
+    ],
+    top: [
+      {
+        project: "model",
+        also: ["dev"],
+        when: "12.18 (미국)",
+        title: "구글, 빠르고 저렴한 '제미나이 헬륨' 출시…하이드로젠 5주 만의 후속",
+        first: "구글이 일상 업무와 AI 에이전트용으로 만든 새 모델 제미나이 헬륨을, 이전 모델 하이드로젠과 같은 가격에 내놨어요.",
+        body: [
+          "가격은 입력 100만 토큰(글자 조각 단위)당 <b>$1.50</b>, 출력 <b>$7.50</b>이고 컨텍스트(한 번에 읽는 글 길이)는 <b>100만 토큰</b>이에요. 제미나이 앱과 구글 검색, 개발자용 API 등에서 쓸 수 있어요.",
+          "구글 발표에 따르면 같은 지능 점수를 낼 때 출력 토큰을 <mark>40% 넘게 덜 쓰고</mark>, 코딩 작업 비용은 20~30% 줄었다고 해요. 아티피셜 애널리시스 지능 지수는 하이드로젠 50점에서 <b>55점</b>으로 올랐다고 알려졌어요."
+        ],
+        caution: "코딩 비용·속도 수치는 구글 내부 테스트(회사 발표 기준)예요. 비교 대상 모델의 점수는 매체마다 달라서 독립 검증은 아직 제한적이에요. 구글 공식 블로그는 접속이 막혀 검색 결과로만 확인했어요.",
+        use: "API를 쓰는 개발자라면 가격 변화 없이 모델 이름만 바꿔 비용·속도를 비교해 볼 수 있어요.",
+        orig: "Gemini Helium: fast AI for high-volume workloads",
+        verify: { level: "cross", note: "구글 공식 블로그(12월 18일)가 검색에서 확인됐고, 9to5Google·The New Stack·AI타임스가 같은 내용을 보도했어요. 공식 페이지는 직접 열지 못했어요." },
+        sources: [
+          { type: "공식", name: "Google Blog - Gemini Helium", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" },
+          { type: "뉴스", name: "9to5Google", url: "https://9to5google.com/2026/12/18/gemini-helium/" },
+          { type: "뉴스", name: "The New Stack", url: "https://thenewstack.io/google-gemini-helium-model/" },
+          { type: "뉴스", name: "AI타임스", url: "https://www.aitimes.com/news/articleView.html?idxno=218629" }
+        ]
+      },
+      {
+        project: "model",
+        when: "12.18 (미국)",
+        title: "오픈AI, 보면서 말하는 음성 모델 'GPT-라이브 1.2' 공개",
+        first: "챗GPT 음성이 카메라 영상과 화면 공유를 보면서 동시에 듣고 말할 수 있게 됐어요.",
+        body: [
+          "<b>GPT-Live-1.2</b>는 말을 듣는 동안에도 말할 수 있는 '전이중' 방식을 영상까지 넓힌 모델이에요. 유료 요금제 사용자는 iOS·안드로이드 앱에서 <mark>라이브 영상과 화면 공유</mark>를 쓸 수 있고, 무료·Go 사용자는 소리만 되는 가벼운 'Quip' 버전을 받아요.",
+          "API로도 풀려서 개발자가 실시간으로 보고 듣는 AI 에이전트를 만들 수 있어요. 카메라는 사용자가 영상을 켤 때만 작동한다고 해요."
+        ],
+        caution: "영상 벤치마크 5개 중 4개에서 최고 또는 동률이라는 결과는 오픈AI가 직접 낸 수치예요.",
+        use: "코딩하다 막히면 화면 공유로 보여주며 말로 물어보는 식으로 써볼 수 있어요.",
+        orig: "Introducing GPT-Live-1.2 with full-duplex video",
+        verify: { level: "official", note: "오픈AI 공식 블로그 글(12월 18일)이 검색에서 확인됐고, The Next Web·The Decoder·AI타임스가 같은 내용을 보도했어요. 공식 페이지는 직접 열지 못했어요." },
+        sources: [
+          { type: "공식", name: "OpenAI - Introducing GPT-Live-1.2", url: "https://openai.com/index/introducing-gpt-live-1-2/" },
+          { type: "뉴스", name: "The Next Web", url: "https://thenextweb.com/news/gpt-live-1-2-chatgpt-live-video-screen-sharing" },
+          { type: "뉴스", name: "The Decoder", url: "https://the-decoder.com/gpt-live-1-2-lets-chatgpt-see-hear-and-speak-at-the-same-time/" },
+          { type: "뉴스", name: "AI타임스", url: "https://www.aitimes.com/news/articleView.html?idxno=218637" }
+        ]
+      },
+      {
+        project: "industry",
+        when: "12.18 (미국)",
+        title: "앤트로픽, 다음 오퍼스부터 'AI 사전학습 연구' 요청 차단",
+        first: "앤트로픽이 AI가 더 빨리 발전하는 걸 늦추려고, 다음 오퍼스 모델은 LLM 사전학습 연구를 돕지 않게 하겠다고 밝혔어요.",
+        body: [
+          "차단 범위는 사전학습 데이터, 토크나이저, 모델 구조, 옵티마이저, 스케일링 등이에요. 차단된 요청은 이전 클로드 모델로 넘어간다는 보도가 있어요. 앤트로픽은 모든 AI 연구를 막는 건 아니라고 설명해요.",
+          "앤트로픽은 다음 큰 사전학습 실행을 <mark>최소 6주 미룬다</mark>고 했고, 새 최첨단 모델을 연구에 쓰기 전 14일 대기 기간도 시험 중이라고 해요."
+        ],
+        caution: "앤트로픽 스스로 정상적인 연구나 관련 없는 작업까지 막을 수 있다고 인정했고 정확도를 높이는 중이라고 해요. 내부 연구용 모델은 같은 제한이 없다는 보도가 있어요.",
+        orig: "Expanding our safeguards on AI research",
+        verify: { level: "official", note: "앤트로픽 공식 뉴스 글(12월 18일 발표)이 검색에서 확인됐고, NewsBytes 등이 같은 내용을 보도했어요. 공식 페이지는 직접 열지 못했어요." },
+        sources: [
+          { type: "공식", name: "Anthropic - Expanding our safeguards on AI research", url: "https://www.anthropic.com/news/expanding-safeguards-ai-research" },
+          { type: "뉴스", name: "NewsBytes", url: "https://www.newsbytesapp.com/news/science/anthropic-s-claude-now-won-t-help-with-ai-pre-training/story" }
+        ]
+      }
+    ],
+    items: [
+      {
+        project: "model",
+        when: "12.18 (미국)",
+        title: "메타, 30B 오픈 모델 '뮤즈 글리머 1.5' 공개",
+        body: ["메타가 파라미터 <b>300억</b>짜리 멀티모달 모델을 <mark>Apache 2.0 라이선스</mark>로 허깅페이스에 올렸어요. 컨텍스트는 <b>100만 토큰</b>이고 GPU 한 장이나 맥에서 로컬로 돌리도록 만들었다고 해요. 아티피셜 애널리시스는 40B 미만 오픈 모델 중 최고 점수라고 했어요(지수 31점, 버전에 따라 수치가 달라요). 벤치마크 대부분은 메타 발표 기준이에요."],
+        use: "로컬 코딩 에이전트 실험용으로 받아서 돌려볼 수 있어요.",
+        orig: "Muse Glimmer 1.5 is the highest scoring open weights model under 40B parameters",
+        verify: { level: "official", note: "메타 공식 모델 페이지·허깅페이스 저장소(12월 18일)와 아티피셜 애널리시스, AI타임스 보도가 검색에서 확인됐어요." },
+        sources: [
+          { type: "공식", name: "Meta - Muse Glimmer 1.5", url: "https://dev.meta.ai/models/muse-glimmer" },
+          { type: "공식", name: "Hugging Face", url: "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF" },
+          { type: "뉴스", name: "AI타임스", url: "https://www.aitimes.com/news/articleView.html?idxno=218638" }
+        ]
+      }
+    ],
+    review: { candidates: 12, passed: 4, note: "구글 모델 스페셜라이저·일본 노에트라 LLM·싱킹머신즈 등은 발표 날짜 확인 불가, 미국 주 정부들의 AI 기업 소송·앤트로픽 음성 기능은 24시간 밖, 클릭하우스 투자 등은 집계 사이트에만 있어 뺐어요. 공식 사이트·AI타임스는 접속이 막혀 검색 결과로 검증했어요." }
+  },
+  {
     date: "2026-12-18",
     lead: "프랑스 미스트랄이 노트북·단일 GPU급부터 대형까지, 딥시크와 거의 비슷한 점수의 오픈 모델 2종을 엔비디아와 함께 내놨어요.",
     glance: [
