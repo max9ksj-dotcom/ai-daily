@@ -4,6 +4,75 @@
 // 11/20~21 항목은 예전 분류(tool/blade/beacon/format/mung)를 그대로 둡니다.
 window.NEWS = [
   {
+    date: "2026-12-22",
+    lead: "앤트로픽이 가격 그대로 성능을 올린 클로드 오퍼스·소넷 5.6을 내놨고, 오픈AI는 가장 강력한 모델 GPT-에이다를 일부 기업에만 열었어요.",
+    glance: [
+      { project: "model", text: "클로드 오퍼스·소넷 5.6 출시" },
+      { project: "model", text: "오픈AI GPT-에이다, 일부 기업만" },
+      { project: "product", text: "메타 뮤즈 네트워크 출시" }
+    ],
+    top: [
+      {
+        project: "model",
+        also: ["product"],
+        when: "12.21 (미국)",
+        title: "앤트로픽, 가격 그대로 더 똑똑해진 '클로드 오퍼스 5.6·소넷 5.6' 출시",
+        first: "앤트로픽이 새 모델 두 개를 이전 버전과 같은 가격에 내놨고, 소넷 5.6은 무료 요금제의 기본 모델이 됐어요.",
+        body: [
+          "API 가격은 오퍼스 5.6이 입력 100만 토큰(글자 조각 단위)당 <b>$4</b>, 출력 <b>$20</b>이고, 소넷 5.6은 입력 <b>$2</b>, 출력 <b>$10</b>이에요. 오퍼스 5.6은 비전·공간 추론·프런트엔드 작업이 좋아졌고, 대화로 3D 물체를 만들어 3D 프린팅용으로 내보내는 '3D 빌즈' 기능도 함께 나왔어요.",
+          "앤트로픽이 밝힌 수치로는 오퍼스 5.6이 Terminal-Bench 4.1에서 <b>73.0%</b>(오퍼스 5.5는 69.2%)예요. 또 오퍼스 5.6에는 <mark>LLM 사전학습 연구를 겨냥한 분류기</mark>가 들어가서, 해당 요청은 오퍼스 5.5로 돌려져요. 전체 세션의 0.1% 미만에 해당한다고 해요."
+        ],
+        caution: "벤치마크 수치는 앤트로픽이 직접 낸 것(회사 발표 기준)이에요. 소넷 5.6은 Terminal-Bench에서 소넷 5.5(68.8%)보다 낮은 67.9%라고 공식 페이지에 적혀 있어요.",
+        use: "API를 쓴다면 모델 이름만 바꿔서 같은 가격에 성능이 나아졌는지 직접 비교해 볼 수 있어요. 12월 21일~1월 3일엔 유료 요금제 사용량 한도도 2배예요.",
+        orig: "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+        verify: { level: "official", note: "앤트로픽 공식 발표 페이지(12월 21일)를 직접 열어 확인했고, CNBC·MacRumors 보도가 검색 결과에서 같은 내용을 전했어요." },
+        sources: [
+          { type: "공식", name: "Anthropic - Claude Opus 5.6 and Sonnet 5.6", url: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" },
+          { type: "뉴스", name: "CNBC", url: "https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html" },
+          { type: "뉴스", name: "MacRumors", url: "https://www.macrumors.com/2026/12/21/anthropic-claude-opus-5-6/" },
+          { type: "뉴스", name: "AI타임스", url: "https://www.aitimes.com/news/articleView.html?idxno=218766" }
+        ]
+      },
+      {
+        project: "model",
+        also: ["industry"],
+        when: "12.21 (미국)",
+        title: "오픈AI, 미공개 모델 'GPT-에이다'를 '보이저' 프로그램으로 일부 기업에만 공개",
+        first: "오픈AI가 가장 강력한 내부 모델 GPT-에이다를 일반에 풀지 않고, 초대받은 기업·연구기관에만 먼저 열었어요.",
+        body: [
+          "새 <b>보이저(Voyager)</b> 프로그램의 첫 모델이에요. 보도에 따르면 AMD, 에픽게임즈, 쇼피파이 등이 초기 참여사이고, 코덱스나 API로 쓰거나 오픈AI 연구원이 대신 실험을 돌려주는 방식이에요. 가격은 공개되지 않았고 <mark>당장 널리 공개할 계획도 없다</mark>고 해요.",
+          "오픈AI 안전 평가에서 사이버 보안은 '크리티컬(최고 단계)', 생물·화학과 AI 자기개선은 '하이'로 분류됐다고 전해졌어요. 64비트 RISC-V 프로세서 코어를 처음부터 설계해 시뮬레이션에서 리눅스를 부팅했다는 사례도 소개됐어요."
+        ],
+        caution: "성능·설계 사례는 오픈AI가 밝힌 내용(회사 발표 기준)이고 독립 검증은 없어요. 오픈AI 공식 페이지는 직접 열지 못했고, 참여사 명단은 매체마다 조금 달라요.",
+        orig: "OpenAI unveils powerful new model GPT-Ada ... only available to selected enterprises in new Voyager program",
+        verify: { level: "cross", note: "VentureBeat, Digital Trends, AI타임스가 12월 21일~22일 같은 내용을 보도했어요. 공식 페이지는 검색 결과로만 확인했어요." },
+        sources: [
+          { type: "뉴스", name: "VentureBeat", url: "https://venturebeat.com/technology/openai-unveils-powerful-new-model-gpt-ada-for-math-chip-and-game-design-but-only-available-to-selected-enterprises-in-new-voyager-program" },
+          { type: "뉴스", name: "Digital Trends", url: "https://www.digitaltrends.com/computing/gpt-ada-can-build-chips-robots-and-games-openai-just-wont-let-you-near-it/" },
+          { type: "뉴스", name: "AI타임스", url: "https://www.aitimes.com/news/articleView.html?idxno=218727" }
+        ]
+      }
+    ],
+    items: [
+      {
+        project: "product",
+        when: "12.21~22",
+        title: "메타, 개인 AI끼리 일정을 맞추는 '뮤즈 네트워크' 출시",
+        body: [
+          "내 <b>뮤즈</b> 에이전트(대신 일해주는 AI)가 친구의 뮤즈와 연결돼 캘린더를 비교하고 약속 조율 같은 후속 작업을 해줘요. 양쪽이 모두 승인해야 연결되고, 대화는 실시간으로 볼 수 있으며 권한은 언제든 끌 수 있어요."
+        ],
+        orig: "Meta launches Muse Network for AI agent collaboration",
+        verify: { level: "cross", note: "Android Authority, TestingCatalog, AI타임스가 같은 내용을 보도했어요. 출시일은 매체마다 12월 21일 또는 22일로 달라요." },
+        sources: [
+          { type: "뉴스", name: "Android Authority", url: "https://www.androidauthority.com/meta-muse-network-3748978/" },
+          { type: "뉴스", name: "TestingCatalog", url: "https://www.testingcatalog.com/meta-launches-muse-network-and-shared-spaces/" },
+          { type: "뉴스", name: "AI타임스", url: "https://www.aitimes.com/news/articleView.html?idxno=218760" }
+        ]
+      }
+    ],
+    review: { candidates: 14, passed: 3, note: "인텔 중국 AI칩 약정(로이터 단독)은 다른 독립 매체가 확인하지 않은 보도(재인용만 있음)라 뺐어요. SAP의 피그먼트 인수 협상은 보도뿐이라 뺐고, 미스트랄 음성 모델·메타 GSLM2·딥시크 인프라 공개는 발행일을 확인하지 못했어요. GPT-6.2 사이버는 앞선 날짜에 이미 검토했던 소식이고, 하원 칩 수출법은 신뢰 매체 원문을 확인하지 못했어요. 시간 관계상 CNBC 등 일부 사이트는 직접 열지 못하고 검색 결과로 확인했어요." }
+  },
+  {
     date: "2026-12-21",
     lead: "오늘은 검수를 통과한 새 AI 소식이 없어요.",
     glance: [],
