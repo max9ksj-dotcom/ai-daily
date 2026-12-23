@@ -4,6 +4,88 @@
 // 11/20~21 항목은 예전 분류(tool/blade/beacon/format/mung)를 그대로 둡니다.
 window.NEWS = [
   {
+    date: "2026-12-23",
+    lead: "구글 딥마인드가 AI 에이전트의 행동을 실행 전에 검사하는 보안 감독 기술을 공개했고, 문샷은 값싼 키미 K3.2 플래시를 내놨어요.",
+    glance: [
+      { project: "research", text: "딥마인드, 에이전트 실시간 보안 감독" },
+      { project: "model", text: "문샷 키미 K3.2 플래시 공개" },
+      { project: "industry", text: "SAP, 피그먼트 인수 독점 협상" },
+      { project: "industry", text: "미스트랄, 과학 연구팀 출범" }
+    ],
+    top: [
+      {
+        project: "research",
+        also: ["dev"],
+        when: "12.22~23",
+        title: "구글 딥마인드, AI 에이전트의 행동을 실행 전에 검사하는 '보안 감독 에이전트' 공개",
+        first: "AI 에이전트가 무언가 실행하기 전에 먼저 점검해 위험한 행동을 막는 감독용 에이전트를 딥마인드가 공개했어요.",
+        body: [
+          "규칙 기반 코드·보안 도구와 필요할 때만 쓰는 AI 추론을 섞은 방식이에요. 딥마인드는 정해진 규칙만으로는 열린 작업을 못 따라가고, AI 감독자 하나만 쓰면 속을 수 있다고 설명해요. 그레이 스완 AI와 제미나이 3.8 플래시 기반 에이전트로 테스트했더니 <mark>기존 안전장치에 더했을 때 프롬프트 인젝션(숨은 명령으로 AI를 속이는 공격) 성공이 거의 3분의 1로</mark> 줄었다고 해요.",
+          "구글 내부 실제 작업의 <b>약 99%</b>는 끊김 없이 통과했고, 앞으로 안티그래비티와 제미나이 앱으로 점차 넓힌다고 해요."
+        ],
+        caution: "수치는 딥마인드와 테스트 파트너가 밝힌 것(회사 발표 기준)이고 독립 검증은 없어요. 딥마인드도 하나의 안전장치로 모든 공격을 막을 수는 없다고 밝혔어요. 제 쪽에서 공식 페이지를 직접 열지 못하고 검색 결과의 요약으로 확인했어요.",
+        use: "에이전트를 직접 만든다면 '실행 전에 한 번 검사하는 단계'를 넣는 설계를 참고해 볼 수 있어요.",
+        orig: "Bringing real-time security oversight to AI agents",
+        verify: { level: "official", note: "딥마인드 공식 블로그와 구글 블로그 게시물이 검색 결과에 확인됐고(12월 22~23일), 인공지능신문·AI타임스도 같은 내용을 전했어요." },
+        sources: [
+          { type: "공식", name: "Google DeepMind", url: "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" },
+          { type: "공식", name: "Google 블로그", url: "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/" },
+          { type: "뉴스", name: "인공지능신문", url: "https://www.aitimes.kr/news/articleView.html?idxno=43381" }
+        ]
+      },
+      {
+        project: "model",
+        when: "12.22",
+        title: "문샷 AI, 가격 낮춘 첫 플래시급 모델 '키미 K3.2 플래시' 공개",
+        first: "문샷이 속도와 가격에 초점을 맞춘 키미 K3.2 플래시를 공개했어요.",
+        body: [
+          "보도된 API 가격은 입력 100만 토큰(글자 조각 단위)당 <b>$0.30</b>, 출력 <b>$1.20</b>이고 컨텍스트(한 번에 읽는 양)는 <b>100만 토큰</b>이에요. AI타임스는 <mark>플래그십과 같은 종합 지능 지수에 출력 가격은 8분의 1</mark>이라고 전했어요. 키미 앱과 키미 코드에서 먼저 쓸 수 있어요."
+        ],
+        caution: "성능·가격 비교는 문샷 발표 기준이에요. API 개발자 접근은 '곧 공개'로 알려졌고 오픈 웨이트(모델 파일 공개)는 몇 주 안에 낸다고만 해서 날짜는 불확실해요. 제3자 평가에서는 출력 토큰이 매우 많다는 지적도 있어요.",
+        orig: "Moonshot Unveils New AI Model With Focus on Speed, Affordability",
+        verify: { level: "cross", note: "Bloomberg 보도(Yahoo Finance 게재)와 AI타임스가 12월 22~23일 같은 모델 공개를 전했어요." },
+        sources: [
+          { type: "뉴스", name: "Bloomberg (Yahoo Finance)", url: "https://finance.yahoo.com/technology/ai/articles/moonshot-unveils-ai-model-focus-022130728.html" },
+          { type: "뉴스", name: "AI타임스", url: "https://www.aitimes.com/news/articleView.html?idxno=218816" }
+        ]
+      },
+      {
+        project: "industry",
+        when: "12.22",
+        title: "SAP, AI 기획 소프트웨어 '피그먼트' 인수 독점 협상 돌입",
+        first: "SAP가 프랑스 기업 피그먼트를 사려고 독점 협상에 들어갔다고 발표했어요. 아직 계약이 끝난 건 아니에요.",
+        body: [
+          "피그먼트는 AI 기반 기업 계획(예산·수요 예측) 플랫폼이에요. 마무리는 <b>2027년 상반기</b> 예정이고, 노동자 협의회와 규제 승인이 필요해요. 인수 후 SAP는 피그먼트를 <mark>주력 기업 계획 플랫폼</mark>으로 삼을 계획이라고 해요."
+        ],
+        caution: "공식 발표엔 금액이 없어요. 약 30억 달러라는 금액은 익명 관계자를 인용한 보도라 확정이 아니에요.",
+        orig: "SAP to Acquire Pigment to Deliver Autonomous Enterprise Planning",
+        verify: { level: "official", note: "SAP 공식 뉴스룸 게시물(12월 22일)과 Bloomberg 보도가 검색 결과에서 확인됐어요." },
+        sources: [
+          { type: "공식", name: "SAP News", url: "https://news.sap.com/2026/12/sap-to-acquire-pigment-deliver-autonomous-enterprise-planning/" },
+          { type: "뉴스", name: "Bloomberg", url: "https://www.bloomberg.com/news/articles/2026-12-22/sap-in-exclusive-talks-to-buy-french-excel-challenger-pigment" }
+        ]
+      }
+    ],
+    items: [
+      {
+        project: "industry",
+        when: "12.22",
+        title: "미스트랄, 열린 과학 AI 연구팀 '미스트랄 디스커버리' 출범",
+        body: [
+          "물리·화학·수학 등 과학 문제를 푸는 <b>열린</b> AI를 만드는 연구팀이에요. 방법론·데이터셋·추론 기록을 공개하겠다고 하고, CERN·ASML·삼성 등과의 협력이 거론돼요. 새 모델 발표 없이 방향 선언에 가까워요."
+        ],
+        orig: "Mistral Discovery: Open Science Research Team",
+        verify: { level: "official", note: "미스트랄 공식 페이지와 EU-Startups, AI타임스 보도가 12월 22일자로 확인됐어요. 공식 페이지는 직접 열지 못했어요." },
+        sources: [
+          { type: "공식", name: "Mistral AI", url: "https://mistral.ai/news/mistral-discovery/" },
+          { type: "뉴스", name: "EU-Startups", url: "https://eu-startups.com/2026/12/mistral-ai-takes-aim-at-closed-ai-ecosystems-with-new-scientific-research-division" },
+          { type: "뉴스", name: "AI타임스", url: "https://www.aitimes.com/news/articleView.html?idxno=218820" }
+        ]
+      }
+    ],
+    review: { candidates: 14, passed: 4, note: "뉴스레터·집계 사이트에서 찾은 후보 중 공식 확인이 안 되거나 이미 실린 것(클로드 5.6, GPT-에이다, 뮤즈 네트워크, GPT-라이브 1.2, 헬륨)은 뺐어요. 딥시크 V4.1 플래시 사이버 평가는 단일 매체라 뺐어요. 공식 사이트는 접속이 막혀 검색 결과로 확인했어요." }
+  },
+  {
     date: "2026-12-22",
     lead: "앤트로픽이 가격 그대로 성능을 올린 클로드 오퍼스·소넷 5.6을 내놨고, 오픈AI는 가장 강력한 모델 GPT-에이다를 일부 기업에만 열었어요.",
     glance: [
