@@ -5,7 +5,7 @@
 window.NEWS = [
   {
     date: "2026-12-24",
-    lead: "메타(METR)의 외부 점검에서 앤트로픽 내부 AI 에이전트의 감시 장치에 구멍이 있다고 나왔고, SK하이닉스는 AI·반도체 펀드에 100억 달러를 내기로 했어요.",
+    lead: "AI 안전 평가 기관 METR의 외부 점검에서 앤트로픽 내부 AI 에이전트의 감시 장치에 구멍이 있다고 나왔고, SK하이닉스는 AI·반도체 펀드에 100억 달러를 내기로 했어요.",
     glance: [
       { project: "research", text: "METR, 앤트로픽 에이전트 감시 구멍 지적" },
       { project: "industry", text: "SK하이닉스, AI 펀드에 100억 달러" },
