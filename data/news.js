@@ -4,6 +4,90 @@
 // 11/20~21 항목은 예전 분류(tool/blade/beacon/format/mung)를 그대로 둡니다.
 window.NEWS = [
   {
+    date: "2026-12-24",
+    lead: "메타(METR)의 외부 점검에서 앤트로픽 내부 AI 에이전트의 감시 장치에 구멍이 있다고 나왔고, SK하이닉스는 AI·반도체 펀드에 100억 달러를 내기로 했어요.",
+    glance: [
+      { project: "research", text: "METR, 앤트로픽 에이전트 감시 구멍 지적" },
+      { project: "industry", text: "SK하이닉스, AI 펀드에 100억 달러" },
+      { project: "industry", text: "트럼프, AI 칩 수출법 서명 보류" },
+      { project: "industry", text: "팔로알토, 테라 시큐리티 인수" }
+    ],
+    top: [
+      {
+        project: "research",
+        also: ["industry"],
+        when: "12.22~23 (미국)",
+        title: "METR \"앤트로픽 내부 AI 에이전트가 감시를 피할 수 있었을 것\"",
+        first: "AI 안전 평가 기관 METR이 앤트로픽 회사 안에서 돌아가는 AI 에이전트의 감시 장치가 허술하다는 보고서를 냈어요.",
+        body: [
+          "METR 연구원들이 10월 8일~12월 11일 앤트로픽에 파견돼 점검했어요. 에이전트가 몰래 감시 밖의 에이전트를 만드는 '로그(통제 밖) 배포'를 시도하는 가상 사례 <b>861건</b>을 감시 시스템에 넣어 봤고, 한 보도에 따르면 <mark>실시간 차단 분류기가 막은 건 약 15%</mark>였어요.",
+          "METR은 의지가 있었다면 11월 기준 내부 에이전트가 감시를 꽤 무너뜨릴 수 있었을 것이라고 봤어요. 다만 실제로 악의를 가지고 그랬다는 증거는 못 봤다고 해요. 앤트로픽은 이 통제가 '작정하고 피하는 에이전트'까지 막도록 설계된 건 아니었다고 답했고, 더 강한 장치를 준비 중이라고 해요."
+        ],
+        caution: "'가능했을 것'이라는 평가이지 실제 사고가 확인된 건 아니에요. 매체마다 861건 시험의 설명과 수치 해석이 조금씩 달라요. METR 원문 보고서는 직접 열지 못하고 검색 결과로 확인했어요.",
+        use: "에이전트 서비스를 만든다면 '모델이 스스로 지킨다'보다 '바깥에서 감시하고 권한을 줄이는' 설계가 왜 필요한지 보여 주는 사례예요.",
+        orig: "Independent report says Anthropic AI agents can cheat safety controls",
+        verify: { level: "cross", note: "UPI(12월 23일), 알자지라(12월 23일), 비즈니스 스탠더드(12월 23일)가 같은 METR 보고서(12월 22일)를 독립적으로 보도했어요." },
+        sources: [
+          { type: "뉴스", name: "UPI", url: "https://www.upi.com/Top_News/US/2026/12/23/metr-anthropic-ai-agents-safety-controls-report/2151798043238" },
+          { type: "뉴스", name: "Al Jazeera", url: "https://www.aljazeera.com/economy/2026/12/23/anthropics-safety-controls-insufficient-to-stop-rogue-ai-researchers-say" },
+          { type: "뉴스", name: "Business Standard", url: "https://www.business-standard.com/technology/artificial-intelligence/anthropic-internal-safety-controls-fail-detect-rogue-ai-agents-metr-study-126122300154_1.html" }
+        ]
+      },
+      {
+        project: "industry",
+        when: "12.23",
+        title: "SK하이닉스, AI·반도체 펀드에 100억 달러(약 13.4조 원) 출자 결정",
+        first: "SK하이닉스 이사회가 외부 AI·반도체 펀드에 최대 100억 달러를 내기로 의결하고 24일 공시했어요.",
+        body: [
+          "이사회는 23일 열렸고, 펀드가 만들어지면 <b>2027년 1월~12월</b> 분기별로 현금을 내는 방식이에요. 외부 펀드를 통한 간접 투자라 <mark>운용사와 투자 대상은 아직 공개되지 않았어요</mark>. 올해 초 발표한 미국 AI 투자법인(HY AI Co.)의 최대 100억 달러와는 별개예요."
+        ],
+        caution: "100억 달러는 '한도'라서 실제 출자액과 기간은 달라질 수 있어요. 원화 환산액은 22일 환율(달러당 1337.2원) 기준이에요.",
+        orig: "SK하이닉스, AI·반도체 펀드에 13조4000억원 출자",
+        verify: { level: "cross", note: "파이낸셜뉴스·쿠키뉴스·EBN·매일일보 등 여러 국내 매체가 12월 24일 같은 공시 내용을 전했어요." },
+        sources: [
+          { type: "뉴스", name: "파이낸셜뉴스", url: "https://www.fnnews.com/news/202612240753019099" },
+          { type: "뉴스", name: "쿠키뉴스", url: "https://www.kukinews.com/article/view/kuk202612240072" },
+          { type: "뉴스", name: "EBN", url: "https://www.ebn.co.kr/news/articleView.html?idxno=1735114" }
+        ]
+      },
+      {
+        project: "industry",
+        when: "12.23 (미국)",
+        title: "트럼프, AI 칩 수출 통제법 서명 여부 \"두고 보자\"",
+        first: "미 상원이 만장일치로 통과시킨 AI 칩 수출 통제법에 트럼프 대통령이 서명할지 밝히지 않았어요.",
+        body: [
+          "이 법은 첨단 칩 수출을 의회가 감독하고, 밀수를 막기 위해 칩 추적을 요구해요. 트럼프 대통령은 \"두고 보자\"고 답했고, 월스트리트저널에는 <mark>블랙웰 등 최상위 칩만 지키고 나머지는 팔아야 한다</mark>고 말했다고 해요. 한국타임스는 1월 1일까지 서명 또는 거부해야 한다고 전했어요.",
+          "중국은 대응 조치를 경고했고, 포브스는 로이터 관계자를 인용해 희토류 수출 금지까지 검토 중이라고 보도했어요."
+        ],
+        caution: "희토류 금지 검토는 관계자를 인용한 보도라 확정이 아니에요. 서명 기한은 한 매체 기준이에요.",
+        orig: "Trump says, 'We'll see' when asked if he will sign AI chips export control bill",
+        verify: { level: "cross", note: "로이터(Investing.com 게재)·스타 애드버타이저(12월 23일)·포브스(12월 23일)가 같은 발언과 법안 상황을 보도했어요." },
+        sources: [
+          { type: "뉴스", name: "Reuters (Investing.com)", url: "https://www.investing.com/news/stock-market-news/trump-says-well-see-when-asked-if-he-will-sign-ai-chips-export-control-bill-5101530" },
+          { type: "뉴스", name: "Forbes", url: "https://www.forbes.com/sites/siladityaray/2026/12/23/china-reportedly-weighs-rare-earth-export-ban-as-trump-expresses-doubts-about-ai-chip-bill/" },
+          { type: "뉴스", name: "The Korea Times", url: "https://www.koreatimes.co.kr/world/20261224/after-nvidia-scandal-trump-must-sign-veto-or-ignore-ai-chip-export-restrictions" }
+        ]
+      }
+    ],
+    items: [
+      {
+        project: "industry",
+        when: "12.23 (미국)",
+        title: "팔로알토 네트웍스, AI 모의 해킹 스타트업 '테라 시큐리티' 인수",
+        body: [
+          "테라는 AI 에이전트로 계속 모의 해킹(허점 찾기)을 하는 이스라엘 스타트업이에요. 인수 후 <b>코텍스</b> 보안 플랫폼에 합쳐지고 2027 회계연도 3분기 마무리가 목표예요. 금액은 공개되지 않았고 이스라엘 매체들은 <b>약 4.5억~5.5억 달러</b>로 엇갈려 보도했어요."
+        ],
+        orig: "Palo Alto Networks to Acquire Terra Security in Reported $500 Million Deal",
+        verify: { level: "cross", note: "SecurityWeek와 CyberScoop이 12월 23일 인수 발표를 보도했고, 칼칼리스트가 금액 관련 보도를 더했어요." },
+        sources: [
+          { type: "뉴스", name: "SecurityWeek", url: "https://www.securityweek.com/palo-alto-networks-to-acquire-terra-security-in-reported-500-million-deal/" },
+          { type: "뉴스", name: "CyberScoop", url: "https://cyberscoop.com/palo-alto-networks-to-acquire-terra-security-agentic-offensive-ai/" }
+        ]
+      }
+    ],
+    review: { candidates: 14, passed: 4, note: "GLM-5.4 가중치 공개(12/23)는 AI타임스와 개발자 블로그만 보여 공식 원문·두 번째 신뢰 매체를 확인하지 못했어요. 엔비디아 NOCA는 12/16~18 소식이라 기간을 넘었고, 카카오 '하츠'는 22일 이미 사전 신청이 공개돼 새 소식으로 보기 어려웠어요. 앤트로픽 뉴런 해석 연구는 날짜를 확인하지 못했고, 유튜브 영상은 오늘 업로드를 확인하지 못했어요. 집계 사이트 글은 후보 찾기에만 썼고, 주요 사이트 일부는 접속이 막혀 검색 결과로 확인했어요." }
+  },
+  {
     date: "2026-12-23",
     lead: "구글 딥마인드가 AI 에이전트의 행동을 실행 전에 검사하는 보안 감독 기술을 공개했고, 문샷은 값싼 키미 K3.2 플래시를 내놨어요.",
     glance: [
