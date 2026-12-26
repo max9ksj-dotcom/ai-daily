@@ -4,6 +4,33 @@
 // 11/20~21 항목은 예전 분류(tool/blade/beacon/format/mung)를 그대로 둡니다.
 window.NEWS = [
   {
+    date: "2026-12-26",
+    lead: "앤트그룹이 560B 규모 오픈 모델 Ling-3.3-flash를 MIT 라이선스로 풀었어요.",
+    glance: [
+      { project: "model", text: "앤트 Ling-3.3-flash 오픈 공개" }
+    ],
+    top: [],
+    items: [
+      {
+        project: "model",
+        when: "12.25",
+        title: "앤트그룹, 멀티모달 오픈 모델 Ling-3.3-flash 공개",
+        body: [
+          "앤트그룹(inclusionAI)이 글, 이미지, 영상을 다루는 MoE(전문가 여러 개 중 일부만 골라 쓰는 방식) 모델을 Hugging Face에 <b>MIT 라이선스</b>로 공개했어요. 전체 약 <b>560B</b> 매개변수 중 토큰마다 <b>25B</b>만 쓰고, 문맥 길이는 <b>100만 토큰</b>이에요.",
+          "Artificial Analysis 지능 지수 <b>41점</b>(이전 버전 30점)으로 오픈 모델 2위라고 AI타임스가 전했어요. <mark>다만 이 점수는 회사 발표 기준이고, 코딩은 약한 편</mark>이에요."
+        ],
+        use: "MIT라서 상업 사용도 자유롭지만, 권장 사양이 H200 8장급이라 직접 돌리기는 어려워요.",
+        orig: "Ling-3.3-flash (inclusionAI)",
+        verify: { level: "official", note: "Hugging Face 공식 모델 카드(inclusionAI/Ling-3.3-flash)를 검색으로 확인했고, AI타임스(12월 26일)가 같은 내용을 보도했어요. 공개일이 매체별로 12월 24일·25일로 갈려요." },
+        sources: [
+          { type: "공식", name: "Hugging Face · inclusionAI/Ling-3.3-flash", url: "https://huggingface.co/inclusionAI/Ling-3.3-flash" },
+          { type: "뉴스", name: "AI타임스", url: "https://www.aitimes.com/news/articleView.html?idxno=218884" }
+        ]
+      }
+    ],
+    review: { candidates: 14, passed: 1, note: "코히어-알레프알파 합병 완료·GLM-5.4 가중치(12/23~24), PaperCut 공격 경고(12/24), 사카나 나마즈(11월), ETRI 유라(11월 보도)는 24시간 밖이라 뺐어요. 소프트뱅크 SB에너지 IPO 보류(블룸버그 12/25)는 24시간 경계 밖이고 단일 보도라 뺐어요. 기사 원문이 일부만 열려 검색 결과로 확인했어요." }
+  },
+  {
     date: "2026-12-25",
     lead: "오늘은 검수를 통과한 새 AI 소식이 없어요.",
     glance: [],
