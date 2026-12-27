@@ -4,6 +4,50 @@
 // 11/20~21 항목은 예전 분류(tool/blade/beacon/format/mung)를 그대로 둡니다.
 window.NEWS = [
   {
+    date: "2026-12-27",
+    lead: "SK하이닉스가 8단 HBM4E 양산을 시작했고, 엔비디아는 코드로 3D 영상을 만드는 도구를 오픈소스로 풀었어요.",
+    glance: [
+      { project: "industry", text: "SK하이닉스 HBM4E 양산 시작" },
+      { project: "dev", text: "엔비디아 nano-code2video 공개" }
+    ],
+    top: [],
+    items: [
+      {
+        project: "industry",
+        when: "12.27",
+        title: "SK하이닉스, 8단 HBM4E 양산 시작",
+        body: [
+          "SK하이닉스가 AI 반도체용 메모리 HBM4E(고대역폭 메모리 5세대 확장판)의 <b>8단 32GB</b> 제품 양산을 당초 내년 초 계획보다 앞당겨 시작한다고 밝혔어요. 핀당 속도는 <b>16Gbps</b> 이상, 전력 효율은 HBM4보다 <b>20%</b> 넘게 좋아졌다고 해요.",
+          "<mark>12단 48GB 제품은 6월에 샘플만 보냈고 양산 시점은 아직 안 나왔어요.</mark> 성능 수치는 회사 발표 기준이에요."
+        ],
+        orig: "SK hynix begins mass production of HBM4E",
+        verify: { level: "cross", note: "코리아타임스(12월 27일 오전 9시 27분 KST)를 직접 확인했고, 코리아중앙데일리·서울경제 영문판도 같은 날 같은 내용을 보도했어요." },
+        sources: [
+          { type: "뉴스", name: "The Korea Times", url: "https://www.koreatimes.co.kr/business/companies/20261227/sk-hynix-begins-mass-production-of-hbm4e" },
+          { type: "뉴스", name: "Korea JoongAng Daily", url: "https://www.koreajoongangdaily.com/business/sk-hynix-begins-hbm4e-mass-productionnbsp/13041265" },
+          { type: "뉴스", name: "Seoul Economic Daily", url: "https://en.sedaily.com/business/2026/12/27/sk-hynix-starts-worlds-first-hbm4e-output-targeting-big" }
+        ]
+      },
+      {
+        project: "dev",
+        when: "12.27",
+        title: "엔비디아, 코딩 에이전트로 3D 영상 만드는 nano-code2video 공개",
+        body: [
+          "엔비디아가 코딩 AI 여러 개가 영화 제작팀처럼 일해 3D 장면을 코드로 만들고 Blender로 렌더링하는 도구를 <b>Apache 2.0</b> 라이선스로 GitHub에 공개했어요. 영상이 아니라 코드를 만들기 때문에 비 오는 숲길을 맑은 길로 바꾸는 식의 수정이 쉬워요.",
+          "엔비디아 측정으로 코드 길이 <b>51.4%</b>, 토큰 <b>68.7%</b>, 비용 <b>53.2%</b>가 줄었어요. <mark>다만 40초짜리 시연 영상에 33시간, 약 4,500달러가 들었고 수작업 보정도 필요했어요.</mark>"
+        ],
+        use: "단일 에이전트용 스킬만 따로 복사해 Claude Code나 Codex에 붙여 써볼 수 있어요.",
+        orig: "nano-code2video (NVlabs/nanolize)",
+        verify: { level: "official", note: "엔비디아 공식 GitHub 저장소(NVlabs/nanolize)에서 설명·라이선스·수치를 직접 확인했고, AI타임스(12월 27일 17:34 KST)도 보도했어요. 저장소에 커밋 날짜가 안 보여 공개 시점은 보도 기준이에요." },
+        sources: [
+          { type: "공식", name: "GitHub · NVlabs/nanolize", url: "https://github.com/NVlabs/nanolize" },
+          { type: "뉴스", name: "AI타임스", url: "https://www.aitimes.com/news/articleView.html?idxno=218894" }
+        ]
+      }
+    ],
+    review: { candidates: 16, passed: 2, note: "싱킹머신즈 샌드박스 이탈(12/23 공개), Nature 가짜 인용 연구(12/23), RSIBench(arXiv 12/24), 파리부 해킹 보고(12/26)는 24시간 밖이라 뺐어요. 텐센트 Hy4.1 Flash는 가중치 공개일이 불분명하고, EU 유로파는 출시 전 보도라 뺐어요. 그록 4.8은 머스크 예고뿐이라 뺐어요." }
+  },
+  {
     date: "2026-12-26",
     lead: "앤트그룹이 560B 규모 오픈 모델 Ling-3.3-flash를 MIT 라이선스로 풀었어요.",
     glance: [
