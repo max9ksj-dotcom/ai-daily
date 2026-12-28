@@ -4,6 +4,50 @@
 // 11/20~21 항목은 예전 분류(tool/blade/beacon/format/mung)를 그대로 둡니다.
 window.NEWS = [
   {
+    date: "2026-12-28",
+    lead: "구글이 제미나이가 암호 해독을 돕지 못하게 막는 안전장치를 켰고, 트럼프는 AI 칩 수출 제한법에 서명 없이 법이 되게 두기로 했어요.",
+    glance: [
+      { project: "industry", text: "제미나이 암호 해독 안전장치 도입" },
+      { project: "industry", text: "[후속] 칩 수출법, 서명 없이 발효" }
+    ],
+    top: [],
+    items: [
+      {
+        project: "industry",
+        when: "12.27",
+        title: "구글 딥마인드, 제미나이가 암호 해독을 돕지 못하게 안전장치 도입",
+        body: [
+          "구글 딥마인드가 최신 제미나이 모델 <b>카본(Carbon)·네온(Neon)</b>부터, 널리 쓰이는 암호 방식을 깨는 데 AI가 쓰이지 못하도록 안전장치를 켜기 시작했어요. 생성형 AI 금지 사용 정책에도 '암호 보안을 약화시키는 용도는 금지'라는 문장을 분명히 넣을 예정이에요.",
+          "<mark>양자컴퓨터 시대에 대비한 암호(양자내성암호) 이전 작업이나 암호 라이브러리로 소프트웨어를 지키는 일, 교육용 암호 공부는 계속 허용돼요.</mark> 구글도 정상적인 질문을 막는 '불필요한 거절'이 생길 수 있다고 인정했어요."
+        ],
+        use: "보안 공부나 양자내성암호 이전 작업은 그대로 쓸 수 있지만, 가끔 거절되면 질문을 교육·방어 목적으로 구체적으로 적어 보세요.",
+        orig: "Dedicated cryptanalysis safeguards for Gemini",
+        verify: { level: "official", note: "구글 딥마인드 공식 블로그(12월 27일자)를 직접 확인했고, 테크크런치(12월 27일 오전 11:32 PST)도 같은 내용을 보도했어요." },
+        sources: [
+          { type: "공식", name: "Google DeepMind", url: "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" },
+          { type: "뉴스", name: "TechCrunch", url: "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/" }
+        ]
+      },
+      {
+        project: "industry",
+        when: "12.27 (미국)",
+        title: "[후속] 트럼프, AI 칩 수출 제한법에 서명 없이 법이 되게 두기로",
+        body: [
+          "트럼프 대통령이 '수출통제 현대화법'에 서명하지 않겠지만 거부권도 쓰지 않고 <b>서명 없이 법이 되게 두겠다</b>고 밝혔어요. 이 법은 엔비디아 블랙웰 같은 최신 AI 칩의 중국 수출을 막고, 칩에 위치 확인 기술 같은 우회 방지 장치를 요구해요. 트럼프는 이 법이 '대규모 무역 전쟁'을 부를 수 있다고 주장했어요.",
+          "<mark>중국 상무부는 보복을 경고했고, 희토류 수출을 더 막을 수 있다는 보도도 있어요.</mark> 법이 효력을 갖는 시점은 매체마다 달라요."
+        ],
+        orig: "Trump says he will let export-control bill become law without his signature",
+        verify: { level: "cross", note: "CNBC(12월 27일 오후 5:40 EST)를 직접 확인했고, UPI·ABC 뉴스도 같은 날 같은 내용을 보도했어요." },
+        sources: [
+          { type: "뉴스", name: "CNBC", url: "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html" },
+          { type: "뉴스", name: "UPI", url: "https://www.upi.com/Top_News/US/2026/12/27/artificial-intelligence-microchips-china/8291798417474/" },
+          { type: "뉴스", name: "ABC News", url: "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507" }
+        ]
+      }
+    ],
+    review: { candidates: 14, passed: 2, note: "중국 결제사 AI 해킹(로이터 12/27 10:24 UTC, 24시간 밖), 엔비디아 프런티어 모델 발언·FlashCUA·인텔 D270·사카나(12/22~11월), 미스트랄 Vibe 침입(12/24 메일), 오픈AI 차기 모델·구글 네온 2 테스트설(루머)은 날짜 또는 확정성 문제로 뺐어요. 오늘 올라온 공식 유튜브 영상과 논문은 확인하지 못했어요." }
+  },
+  {
     date: "2026-12-27",
     lead: "SK하이닉스가 8단 HBM4E 양산을 시작했고, 엔비디아는 코드로 3D 영상을 만드는 도구를 오픈소스로 풀었어요.",
     glance: [
