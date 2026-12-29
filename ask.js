@@ -1,5 +1,5 @@
 // 질문 창. 답은 Claude가 만듭니다.
-// 키가 없으면 질문을 claude.ai로 넘기고, 이 기기에 키를 넣어 두었으면 이 창에서 바로 답을 받습니다.
+// 키가 없으면 질문을 claude.ai의 질문 페이지로 넘기고, 이 기기에 키를 넣어 두었으면 이 창에서 바로 답을 받습니다.
 // 이 저장소와 사이트는 누구나 볼 수 있으므로 키를 파일에 적으면 안 됩니다. 키는 쓰는 사람의 기기(localStorage)에만 둡니다.
 {
 const $ = id => document.getElementById(id);
@@ -145,15 +145,23 @@ function format(text) {
   }).join("");
 }
 const cents = n => n >= 0.1 ? `약 ${n.toFixed(1)}센트` : "0.1센트 아래";
-function handoff(c, turn) {   // claude.ai 입력 칸에 질문을 미리 적어 엽니다.
+// claude.ai에 만들어 둔 '데일리 질문 창'을 질문이 적힌 채로 엽니다. 그 페이지는 주소 끝의 영어 글자, 숫자, 하이픈만
+// 읽을 수 있어서 질문, 제목, 읽던 글을 base64로 바꾸고 + 와 / 를 -a 와 -b 로 적습니다.
+const PAGE = "https://claude.ai/artifact/TWhVi2qsM56v1sZks3Jsbo";
+function page(c, turn) {
+  const bytes = new TextEncoder().encode([turn.q, c.topic?.title || "오늘의 용어와 AI 이슈", about(c).slice(0, 1200)].join("\u001f"));
+  return `${PAGE}#q-${btoa(String.fromCharCode(...bytes)).replace(/=+$/, "").replace(/\+/g, "-a").replace(/\//g, "-b")}`;
+}
+function handoff(c, turn) {   // 질문 창을 열 수 없는 사람을 위해 claude.ai 입력 칸에 질문을 미리 적어 엽니다.
   const cut = about(c).slice(0, 600);
   return "https://claude.ai/new?q=" + encodeURIComponent(`${turn.q}\n\n아래는 내가 읽던 글이야. 처음 배우는 사람도 알아듣게 쉬운 말로 답해 줘.\n\n${cut}`);
 }
 const waiting = `<p class="think"><i></i><i></i><i></i><span>생각하는 중이에요</span></p>`;
 function reply(c, turn) {
   if (turn.wait) return `<div class="choose">
-      <a class="get" href="${esc(handoff(c, turn))}" target="_blank" rel="noopener">Claude에서 답 보기</a>
-      <p>질문이 적힌 채로 Claude가 열려요. 보내기만 누르면 돼요. Claude 계정만 있으면 되고, 돈이 더 들지 않아요.</p>
+      <a class="get" href="${esc(page(c, turn))}" target="_blank" rel="noopener">Claude에서 답 보기</a>
+      <p>질문이 적힌 채로 claude.ai의 질문 창이 열려요. '답 받기'를 누르면 돼요. 내 Claude 계정으로 답을 받아서 API 키가 필요 없어요.</p>
+      <p>질문 창이 안 열리면 <a href="${esc(handoff(c, turn))}" target="_blank" rel="noopener">Claude 채팅에서 물어보세요</a>.</p>
       <button type="button" class="plain" data-ask="setup">이 창에서 바로 답 받기</button>
       <p>API 키를 한 번 넣어 두면 돼요. 쓴 만큼 돈이 들어요.</p></div>`;
   if (turn.error) return `<div class="bad"><p>${esc(turn.error.message)}</p>${turn.error.detail ? `<small lang="en">${esc(turn.error.detail)}</small>` : ""}<button type="button" class="plain" data-ask="again">다시 물어보기</button></div>`;

@@ -1,5 +1,5 @@
 // 인터넷이 되면 늘 새 파일을 받고, 안 되면 마지막으로 받은 것을 보여 줍니다.
-const CACHE = "daily-v5", DOTS = "daily-dots";   // DOTS: 도트 그림. 최근 40장만 둡니다.
+const CACHE = "daily-v6", DOTS = "daily-dots";   // DOTS: 도트 그림. 최근 40장만 둡니다.
 const SHELL = ["./", "style.css", "app.js", "ask.js", "data/news.js", "data/terms.js", "manifest.webmanifest", "icons/icon-192.png"];
 
 self.addEventListener("install", e => {

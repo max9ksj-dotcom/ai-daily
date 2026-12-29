@@ -109,6 +109,7 @@ footer a{color:var(--orange-dark);font-weight:700;font-size:16px;display:inline-
 .choose,.bad{display:grid;gap:6px;justify-items:start}
 .choose .get{width:100%;margin-top:0}
 .choose p{font-size:15px;color:var(--ink-2)}
+.choose p a{color:var(--orange-dark);font-weight:700;text-underline-offset:4px}
 .choose .plain{width:100%;margin-top:12px;min-height:52px;text-align:center;font-size:17px;font-weight:700}
 .bad .plain{margin-top:4px;font-weight:700}
 .think{display:flex;align-items:center;gap:6px;color:var(--ink-2)}

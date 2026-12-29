@@ -10,7 +10,7 @@
 - `apps/windows/`: 윈도우 앱과 설치 파일. `.github/workflows/windows-app.yml`이 만들고 시험합니다.
 - 두 앱은 이 사이트를 화면으로 쓰므로 내용이 바뀌어도 다시 설치하지 않습니다.
 - `index.html`, `style.css`, `app.js`: 화면
-- `ask.js`: 질문 칸과 대답 창. 키가 없으면 질문을 적은 채로 claude.ai를 열고, 쓰는 사람이 자기 Claude API 키를 넣어 두면 창 안에서 바로 답합니다. 키는 그 기기의 localStorage에만 저장됩니다. **이 저장소에 키를 적으면 안 됩니다.**
+- `ask.js`: 질문 칸과 대답 창. 키가 없으면 claude.ai에 만들어 둔 질문 페이지(아티팩트)를 질문이 적힌 채로 열어, 보는 사람의 Claude 계정으로 답을 받습니다. 그 페이지는 주인만 볼 수 있으므로, 다른 사람을 위해 claude.ai 채팅 링크도 함께 둡니다. 쓰는 사람이 자기 Claude API 키를 넣어 두면 창 안에서 바로 답합니다. 키는 그 기기의 localStorage에만 저장됩니다. **이 저장소에 키를 적으면 안 됩니다.**
 - `manifest.webmanifest`, `sw.js`, `icons/`: 홈 화면 추가와 오프라인
 - `data/terms.js`: 용어. 새 날짜 객체를 `window.TERMS` 맨 앞에 추가합니다. 하루에 10개, 열 분야에서 하나씩입니다.
 - `data/news.js`: AI 이슈. 새 날짜 객체를 `window.NEWS` 맨 앞에 추가합니다. `date`는 올린 날이고, 2026-12-30부터 내용은 그 전날의 이슈입니다.
