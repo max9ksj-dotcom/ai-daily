@@ -52,7 +52,22 @@ function newsHTML(d){
   return `<section id="s-news">${head(`${day === before(today()) ? "어제의" : day === today() ? "오늘의" : short(day)} AI 이슈`, list.length > 1)}
     ${d.lead ? `<p class="lead">${rich(d.lead)}</p>` : ""}${list.map(newsRow).join("") || `<p class="empty">확인을 통과한 새 이슈가 없었어요.</p>`}</section>`;
 }
-const jump = (t, n) => `<div class="jump">${t?.terms?.length ? `<a href="#s-terms" data-go="s-terms">용어 ${t.terms.length}개</a>` : ""}${n ? `<a href="#s-news" data-go="s-news">AI 이슈 ${stories(n).length}개</a>` : ""}</div>`;
+const jump = (t, n) => `<div class="jump">${t?.terms?.length ? `<a href="#s-terms" data-go="s-terms">용어 ${t.terms.length}개</a>` : ""}${n ? `<a href="#s-news" data-go="s-news">AI 이슈 ${stories(n).length}개</a>` : ""}${inApp ? "" : `<a href="#app">앱 내려받기</a>`}</div>`;
+
+/* ---------- 앱 내려받기 (앱 안에서는 보이지 않음) ---------- */
+const inApp = / DailyApp\//.test(navigator.userAgent);
+const FILES = "https://github.com/max9ksj-dotcom/ai-daily/releases/latest/download/";
+function drawApp(){
+  const android = `<section><div class="head"><h3>안드로이드 휴대폰</h3></div>
+    <a class="get" href="${FILES}daily-android.apk">안드로이드 앱 내려받기</a>
+    <ol class="steps"><li>내려받은 파일(daily-android.apk)을 열어요.</li><li>'출처를 알 수 없는 앱' 안내가 나오면 설정에서 허용해요.</li><li>설치한 뒤 앱을 한 번 열고 알림을 허용해요. 매일 아침 7시에 알림이 와요.</li></ol></section>`;
+  const windows = `<section><div class="head"><h3>윈도우 컴퓨터</h3></div>
+    <a class="get" href="${FILES}daily-windows-setup.exe">윈도우 앱 내려받기</a>
+    <ol class="steps"><li>내려받은 파일(daily-windows-setup.exe)을 열어요.</li><li>파란 'PC 보호' 창이 나오면 '추가 정보'를 누르고 '실행'을 골라요. 개인이 만든 앱이라 나오는 안내예요.</li><li>바탕 화면의 '나만의 데일리'로 열어요.</li></ol></section>`;
+  const ios = `<section><div class="head"><h3>아이폰</h3></div><p class="lead">아이폰은 App Store에 있는 앱만 설치할 수 있어요. 대신 사파리에서 공유 버튼을 누르고 '홈 화면에 추가'를 골라 주세요.</p></section>`;
+  const ua = navigator.userAgent, list = /iPhone|iPad/.test(ua) ? [ios, android, windows] : /Android/.test(ua) ? [android, windows, ios] : [windows, android, ios];
+  $("view").innerHTML = `<a class="back" href="#today">오늘로 돌아가기</a><h2 class="date">앱 내려받기</h2>${list.join("")}`;
+}
 
 /* ---------- 오늘 / 하루 / 지난 날 ---------- */
 function drawToday(){
@@ -85,8 +100,8 @@ function drawPast(){
 function route(){
   const h = location.hash.slice(1), past = h === "past", day = /^d-\d{4}-\d\d-\d\d$/.test(h) ? h.slice(2) : null;
   $("view").hidden = past; $("past").hidden = !past;
-  for (const [id, on] of [["nav-today", !past && !day], ["nav-past", past || !!day]]) on ? $(id).setAttribute("aria-current", "page") : $(id).removeAttribute("aria-current");
-  past ? drawPast() : day ? drawDay(day) : drawToday();
+  for (const [id, on] of [["nav-today", !past && !day && h !== "app"], ["nav-past", past || !!day]]) on ? $(id).setAttribute("aria-current", "page") : $(id).removeAttribute("aria-current");
+  past ? drawPast() : day ? drawDay(day) : h === "app" ? drawApp() : drawToday();
   scrollTo(0, 0);
 }
 document.addEventListener("click", e => {
@@ -100,7 +115,7 @@ document.addEventListener("click", e => {
 });
 $("q").addEventListener("input", drawPast);
 
-/* ---------- 새로 올라온 것 확인, 설치 ---------- */
+/* ---------- 새로 올라온 것 확인 ---------- */
 let checked = Date.now(), openedOn = today();
 const stamp = () => `${news()[0]?.date} ${terms()[0]?.date} ${news()[0]?.lead}`;
 function check(){
@@ -114,11 +129,7 @@ document.addEventListener("visibilitychange", () => {
   if (openedOn !== today()) { openedOn = today(); route(); }
   if (Date.now() - checked > 5*60*1000) check();
 });
-let ask = null;
-addEventListener("beforeinstallprompt", e => { e.preventDefault(); ask = e; $("install").hidden = false; });
-addEventListener("appinstalled", () => { $("install").hidden = true; });
-$("install").onclick = async () => { if (!ask) return; ask.prompt(); await ask.userChoice; ask = null; $("install").hidden = true; };
-$("ios").hidden = !(/iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone);
+$("get").hidden = inApp;
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 
 addEventListener("hashchange", route); route();

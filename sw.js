@@ -1,5 +1,5 @@
 // 인터넷이 되면 늘 새 파일을 받고, 안 되면 마지막으로 받은 것을 보여 줍니다.
-const CACHE = "daily-v2";
+const CACHE = "daily-v3";
 const SHELL = ["./", "style.css", "app.js", "data/news.js", "data/terms.js", "manifest.webmanifest", "icons/icon-192.png"];
 
 self.addEventListener("install", e => {
@@ -10,13 +10,17 @@ self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("daily-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
+let slowUntil = 0;   // 한 번 느렸으면 잠시 동안은 기다리지 않고 저장본을 씁니다.
 async function fresh(req, key) {
-  const c = await caches.open(CACHE);
+  const c = await caches.open(CACHE), saved = await c.match(key);
+  if (saved && !navigator.onLine) return saved;
   const net = fetch(req, { cache: "no-cache" }).then(r => { if (r.ok) c.put(key, r.clone()); return r; });
+  if (!saved) return net;
   net.catch(() => {});
-  const late = new Promise(done => setTimeout(done, 5000));   // 느리면 5초 뒤 저장본으로
-  const first = await Promise.race([net.catch(() => null), late]);
-  return first || (await c.match(key)) || net;
+  if (Date.now() < slowUntil) return saved;
+  const first = await Promise.race([net.catch(() => null), new Promise(done => setTimeout(done, 2500))]);
+  if (!first) slowUntil = Date.now() + 15000;
+  return first || saved;
 }
 async function font(req) {
   const c = await caches.open(CACHE), hit = await c.match(req);

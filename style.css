@@ -70,4 +70,7 @@ summary .short{color:var(--ink-2);line-height:1.65}
 
 footer{margin-top:48px;padding-block:20px calc(36px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:14px;line-height:1.7}
 footer p + p{margin-top:8px}
-#install{display:block;width:100%;min-height:52px;margin-bottom:16px;background:var(--orange);border:2px solid var(--ink);border-radius:8px;font-weight:700;color:var(--ink);cursor:pointer}
+footer a{color:var(--orange-dark);font-weight:700;font-size:16px;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.get{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:14px;background:var(--orange);border:2px solid var(--ink);border-radius:8px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+.steps{margin:14px 0 0;padding-left:24px}
+.steps li + li{margin-top:4px}
