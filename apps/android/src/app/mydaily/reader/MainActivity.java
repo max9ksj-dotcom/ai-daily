@@ -27,6 +27,7 @@ public class MainActivity extends Activity {
     static final int INK = 0xFF1A1410, PAPER = 0xFFFFFAF1, ORANGE = 0xFFEE7A06;
     private WebView web;
     private View offline;
+    private Button again;
     private boolean failed;
 
     @Override protected void onCreate(Bundle saved) {
@@ -50,7 +51,7 @@ public class MainActivity extends Activity {
                 return true;
             }
             @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
-                if (r.isForMainFrame()) { failed = true; offline.setVisibility(View.VISIBLE); }
+                if (r.isForMainFrame()) { failed = true; again.setText("다시 시도"); offline.setVisibility(View.VISIBLE); }
             }
             @Override public void onPageFinished(WebView v, String url) {
                 if (!failed) offline.setVisibility(View.GONE);
@@ -71,6 +72,7 @@ public class MainActivity extends Activity {
     /** 새로 고침까지 되도록 주소에 시각을 붙여 엽니다. */
     private void open() {
         failed = false;
+        again.setText("여는 중…");
         web.loadUrl(SITE + "?t=" + System.currentTimeMillis() / 1000 + "#today");
     }
 
@@ -101,7 +103,7 @@ public class MainActivity extends Activity {
         t.setTextSize(18);
         t.setGravity(Gravity.CENTER);
         t.setLineSpacing(0, 1.3f);
-        Button b = new Button(this);
+        Button b = again = new Button(this);
         b.setText("다시 시도");
         b.setTextColor(INK);
         b.setTextSize(17);

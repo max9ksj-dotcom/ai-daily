@@ -42,15 +42,21 @@ jobs:
           $dir = "$env:LOCALAPPDATA\Programs\MyDaily"
           $links = "$([Environment]::GetFolderPath('Desktop'))\나만의 데일리.lnk", "$([Environment]::GetFolderPath('Programs'))\나만의 데일리.lnk"
           foreach ($f in @("$dir\MyDaily.exe") + $links) { if (-not (Test-Path $f)) { throw "missing $f" } }
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Save-Screen($name) { $s = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = [Drawing.Bitmap]::new($s.Width, $s.Height); [Drawing.Graphics]::FromImage($b).CopyFromScreen(0, 0, 0, 0, $b.Size); $b.Save("$PWD\$name") }
+          # 사이트에 닿지 않을 때의 첫 화면
+          $hosts = "$env:WINDIR\System32\drivers\etc\hosts"; $was = [IO.File]::ReadAllText($hosts)
+          [IO.File]::WriteAllText($hosts, "$was`r`n127.0.0.1 max9ksj-dotcom.github.io`r`n"); ipconfig /flushdns | Out-Null
+          $p = Start-Process "$dir\MyDaily.exe" -PassThru; Start-Sleep 12; Save-Screen offline.png
+          $null = $p.CloseMainWindow(); $null = $p.WaitForExit(8000)
+          [IO.File]::WriteAllText($hosts, $was); ipconfig /flushdns | Out-Null
           $p = Start-Process "$dir\MyDaily.exe" -PassThru
-          Start-Sleep 20
+          Start-Sleep 15
           $p.Refresh(); if ($p.HasExited) { throw "app exited $($p.ExitCode)" }
           "title: $($p.MainWindowTitle)"
           Start-Process "$dir\MyDaily.exe" -Wait
           "copies running: $(@(Get-Process MyDaily).Count)"
-          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
-          $s = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = [Drawing.Bitmap]::new($s.Width, $s.Height)
-          [Drawing.Graphics]::FromImage($b).CopyFromScreen(0, 0, 0, 0, $b.Size); $b.Save("$PWD\screen.png")
+          Save-Screen screen.png
           $null = $p.CloseMainWindow(); if (-not $p.WaitForExit(8000)) { throw 'app did not close' }
           Start-Sleep 3
           Start-Process "$dir\uninstall.exe" /S -Wait; Start-Sleep 5
@@ -62,6 +68,7 @@ jobs:
           path: |
             apps/windows/daily-windows-setup.exe
             apps/windows/screen.png
+            apps/windows/offline.png
       - name: Attach to release
         if: github.event_name == 'workflow_dispatch'
         shell: pwsh
