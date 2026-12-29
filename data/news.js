@@ -4,6 +4,36 @@
 // 11/20~21 항목은 예전 분류(tool/blade/beacon/format/mung)를 그대로 둡니다.
 window.NEWS = [
   {
+    date: "2026-12-30",
+    lead: "구글이 크리스마스 연휴에 해커가 제미나이 4 모델 두 개의 코드를 빼 갔다고 밝혔어요. 어제 검수를 통과한 소식은 이 한 건이에요.",
+    glance: [
+      { project: "industry", text: "구글, 제미나이 4 코드 유출 공개" }
+    ],
+    top: [
+      {
+        project: "industry",
+        when: "12.29 (미국)",
+        title: "구글, 해커가 제미나이 4 모델 2개의 코드를 빼 갔다고 공개",
+        first: "구글이 <mark>제미나이 4 하이드로젠·카본 모델의 코드 일부가 해커에게 복사됐다</mark>고 밝혔어요.",
+        body: [
+          "구글 발표에 따르면 침입은 <b>12월 24~25일</b>에 일어났어요. 해커는 직원 계정 정보와 관련된 취약점을 이용해, 모델이 올라 있던 별도의 클라우드 시험 환경에 들어갔어요. 구글은 접근을 막았고, 수사 당국과 함께 범인을 찾고 있다고 해요.",
+          "구글은 모델이 조작되거나, 내부자가 관련됐거나, 고객·사용자·학습 데이터에 접근한 흔적은 없다고 했어요. 알파벳은 이 일을 미국 증권거래위원회(SEC)에 '중대한 사이버 보안 사고'로 신고했어요. 다만 얼마나 많은 코드가 빠져나갔는지, 모델 가중치(AI가 배운 값)가 포함됐는지는 밝히지 않았어요."
+        ],
+        caution: "유출 범위는 구글이 밝히지 않았어요. 가중치가 빠져나갔다는 근거는 아직 없어요. 한국 시간으로는 어제 늦은 밤~오늘 새벽 사이에 알려진 소식이라 발표 시각이 경계에 걸쳐 있을 수 있어요.",
+        use: "AI 회사도 시험 환경의 직원 계정 하나로 뚫려요. 내 프로젝트의 시험·개발 서버도 계정 권한을 최소로 줄이고 비밀키를 코드에 두지 마세요.",
+        orig: "Google says hacker stole code of two Gemini AI models in data breach",
+        verify: { level: "official", note: "알파벳이 SEC에 낸 8-K 서식(항목 1.05, 2026-12-29)을 확인했고, 로이터 기사를 실은 NBC뉴스와 RTÉ(모두 12/29자)가 같은 내용을 보도했어요." },
+        sources: [
+          { type: "공식", name: "SEC · Alphabet 8-K", url: "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000091/goog-20261224.htm" },
+          { type: "뉴스", name: "NBC News (로이터)", url: "https://www.nbcnews.com/tech/tech-news/google-says-hacker-stole-code-two-gemini-ai-models-data-breach-rcna616960" },
+          { type: "뉴스", name: "RTÉ (로이터)", url: "https://www.rte.ie/news/business/2026/1229/1604263-code-of-2-gemini-ai-models-stolen-in-data-breach/" }
+        ]
+      }
+    ],
+    items: [],
+    review: { candidates: 12, passed: 1, note: "앤트로픽 클로드 데스크톱 수집 모듈 제거·미스트랄 바이브 침해·OpenAI ECI 갱신은 12/27~28 이전 소식이라 뺐어요. 그록 4.8은 출시 전 보도뿐이고, 집계 사이트에만 있던 소식은 날짜·출처를 확인하지 못해 뺐어요." }
+  },
+  {
     date: "2026-12-28",
     lead: "구글이 제미나이가 암호 해독을 돕지 못하게 막는 안전장치를 켰고, 트럼프는 AI 칩 수출 제한법에 서명 없이 법이 되게 두기로 했어요.",
     glance: [
