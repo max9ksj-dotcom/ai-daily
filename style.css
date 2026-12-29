@@ -37,17 +37,21 @@ section + section{margin-top:52px}
 
 /* 한 줄씩 펼치는 목록 */
 details{border-bottom:1px solid var(--line)}
-summary{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:2px 12px;padding:16px 0;cursor:pointer;list-style:none}
+summary{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:2px 14px;padding:16px 0;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";grid-column:2;grid-row:1/span 3;align-self:center;justify-self:center;width:10px;height:10px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg)}
-details[open] > summary::after{transform:translateY(3px) rotate(225deg)}
 summary > *{grid-column:1}
+.open{grid-column:2;grid-row:1/span 3;align-self:center;width:44px;height:44px;background:var(--orange);border:2px solid var(--ink);border-radius:8px;display:grid;place-items:center}
+.open::before{content:"";border:solid transparent;border-width:11px 9px 0;border-top-color:var(--ink)}
+details[open] > summary .open{background:var(--paper)}
+details[open] > summary .open::before{transform:rotate(180deg)}
 .cat{font-size:14px;color:var(--orange-dark);font-weight:700;line-height:1.5}
 summary h4{font-size:20px;font-weight:700;line-height:1.45}
 summary h4 small{font-size:15px;font-weight:400;color:var(--muted);margin-left:6px}
 summary .short{color:var(--ink-2);line-height:1.65}
 
 .more{padding:2px 0 26px;display:grid;gap:14px}
+.dot{display:block;width:100%;height:auto;aspect-ratio:10/7;image-rendering:pixelated;background:var(--beige);border:3px solid var(--ink);border-radius:8px;scroll-margin-block:16px}
+.desc{font-size:16px;color:var(--ink-2);line-height:1.75}
 .more h5{margin:8px 0 -10px;font-size:15px;font-weight:700;color:var(--orange-dark)}
 .more b{font-weight:700}
 .more mark{background:var(--mark);color:inherit;padding:0 2px}

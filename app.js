@@ -26,15 +26,14 @@ const issueDay = d => d.date >= "2026-12-30" ? before(d.date) : d.date;
 const stories = d => [...(d.top || []), ...(d.items || [])];
 
 /* ---------- 펼치는 줄 ---------- */
-const termRow = t => `<details><summary><span class="cat">${CAT[t.cat] || ""}</span><h4>${esc(t.t)} <small lang="en">${esc(t.e)}</small></h4><span class="short">${rich(t.short)}</span></summary>
-  <div class="more">${paras(t.what)}
-    <h5>왜 중요해요?</h5><p>${rich(t.why)}</p>
-    <h5>예를 들면</h5><p>${rich(t.example)}</p>
-    ${t.confuse ? `<h5>헷갈리기 쉬운 말</h5><p>${rich(t.confuse)}</p>` : ""}
-    <div class="tip"><h5>직접 해 보기</h5><p>${rich(t.tryit)}</p></div>
-    ${t.related?.length ? `<p class="rel">함께 알면 좋은 말: ${t.related.map(esc).join(", ")}</p>` : ""}
+const OPEN = '<i class="open" aria-hidden="true"></i>';
+// 용어는 움직이는 도트 그림이 주인공이고, 글은 그 아래 붙는 보충 설명입니다.
+const termRow = (t, date) => `<details class="term"><summary><span class="cat">${CAT[t.cat] || ""}</span><h4>${esc(t.t)} <small lang="en">${esc(t.e)}</small></h4><span class="short">${rich(t.short)}</span>${OPEN}</summary>
+  <div class="more">
+    ${/^[a-z0-9-]+$/.test(t.dot || "") ? `<img class="dot" src="dots/${date}/${t.dot}.png" width="640" height="448" loading="lazy" alt="${esc(t.t)}: 움직이는 도트 그림. ${esc(String(t.short).replace(/<[^>]*>/g, ""))}">` : ""}
+    <p class="desc">${(t.desc || []).map(rich).join(" ")}</p>
   </div></details>`;
-const newsRow = n => `<details><summary><span class="cat">${PROJ[n.project] || ""}</span><h4>${rich(n.title)}</h4></summary>
+const newsRow = n => `<details><summary><span class="cat">${PROJ[n.project] || ""}</span><h4>${rich(n.title)}</h4>${OPEN}</summary>
   <div class="more">${n.first ? `<p><b>${rich(n.first)}</b></p>` : ""}${paras(n.body)}
     ${n.caution ? `<h5>주의할 점</h5><p>${rich(n.caution)}</p>` : ""}
     ${n.use ? `<div class="tip"><h5>이렇게 써먹기</h5><p>${rich(n.use)}</p></div>` : ""}
@@ -44,7 +43,7 @@ const newsRow = n => `<details><summary><span class="cat">${PROJ[n.project] || "
 const head = (title, many) => `<div class="head"><h3>${title}</h3>${many ? `<button class="all" aria-expanded="false">모두 펼치기</button>` : ""}</div>`;
 
 function termsHTML(d){
-  return d?.terms?.length ? `<section id="s-terms">${head(`${d.date === today() ? "오늘의" : short(d.date)} 용어 ${d.terms.length}개`, true)}${d.terms.map(termRow).join("")}</section>` : "";
+  return d?.terms?.length ? `<section id="s-terms">${head(`${d.date === today() ? "오늘의" : short(d.date)} 용어 ${d.terms.length}개`, true)}${d.terms.map(t => termRow(t, d.date)).join("")}</section>` : "";
 }
 function newsHTML(d){
   if (!d) return "";
@@ -90,9 +89,9 @@ function drawPast(){
     return;
   }
   const hit = (...s) => s.some(x => { const v = String(x ?? "").toLowerCase(); return v.includes(q) || v.replace(/\s/g, "").includes(sq); });
-  const ts = terms().flatMap(d => d.terms).filter(t => hit(t.t, t.e, t.short)).slice(0, 30);
+  const ts = terms().flatMap(d => d.terms.map(t => ({ ...t, date: d.date }))).filter(t => hit(t.t, t.e, t.short)).slice(0, 30);
   const ns = news().flatMap(d => stories(d)).filter(n => hit(n.title, n.first, (n.body || []).join(" "))).slice(0, 30);
-  $("list").innerHTML = (ts.length ? `<section>${head(`용어 ${ts.length}개`)}${ts.map(termRow).join("")}</section>` : "")
+  $("list").innerHTML = (ts.length ? `<section>${head(`용어 ${ts.length}개`)}${ts.map(t => termRow(t, t.date)).join("")}</section>` : "")
     + (ns.length ? `<section>${head(`AI 이슈 ${ns.length}개`)}${ns.map(newsRow).join("")}</section>` : "")
     || `<p class="empty">찾는 말이 없어요. 다른 말로 찾아 보세요.</p>`;
 }
@@ -113,6 +112,13 @@ document.addEventListener("click", e => {
     all.setAttribute("aria-expanded", open); all.textContent = open ? "모두 접기" : "모두 펼치기";
   }
 });
+// 용어 하나를 펼치면 그림 전체가 화면에 들어오게 맞춥니다. ('모두 펼치기'일 때는 움직이지 않음)
+let tapped = 0;
+document.addEventListener("click", e => { if (e.target.closest(".term > summary")) tapped = Date.now(); }, true);
+document.addEventListener("toggle", e => {
+  if (!e.target.open || !e.target.matches(".term") || Date.now() - tapped > 500) return;
+  e.target.querySelector(".dot")?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+}, true);
 $("q").addEventListener("input", drawPast);
 
 /* ---------- 새로 올라온 것 확인 ---------- */
@@ -130,7 +136,11 @@ document.addEventListener("visibilitychange", () => {
   if (Date.now() - checked > 5*60*1000) check();
 });
 $("get").hidden = inApp;
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+  // 가장 최근 그림 10장은 미리 받아 두어 인터넷이 끊겨도 보이게 합니다.
+  navigator.serviceWorker.ready.then(() => setTimeout(() => { const d = terms()[0]; for (const t of d?.terms || []) if (t.dot) fetch(`dots/${d.date}/${t.dot}.png`).catch(() => {}); }, 1500));
+}
 
 addEventListener("hashchange", route); route();
 }
