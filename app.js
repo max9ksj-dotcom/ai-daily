@@ -25,6 +25,19 @@ const news = () => sorted(window.NEWS), terms = () => sorted(window.TERMS);
 const issueDay = d => d.date >= "2026-12-30" ? before(d.date) : d.date;
 const stories = d => [...(d.top || []), ...(d.items || [])];
 
+/* ---------- 질문 칸 (대답 창은 ask.js) ---------- */
+const plain = s => String(s ?? "").replace(/<[^>]*>/g, "");
+const topics = new Map();   // 질문 창에 함께 넘길 글
+const CHIPS = { t: ["더 쉽게 설명해 줘", "예를 더 들어 줘", "직접 해 보려면?"], n: ["더 쉽게 설명해 줘", "왜 중요해?", "나는 뭘 해 보면 좋아?"] };
+const askBox = (kind, key, title, text) => { topics.set(key, { title, text, chips: CHIPS[kind] });
+  return `<form class="askbox" data-topic="${esc(key)}"><div><input name="q" maxlength="1000" enterkeyhint="send" autocomplete="off" aria-label="${esc(title)}에 대해 질문하기" placeholder="더 궁금한 점을 적어 주세요"><button>질문</button></div>
+    <div class="chips">${CHIPS[kind].map(q => `<button type="button" data-q="${q}">${q}</button>`).join("")}</div></form>`; };
+const termText = t => `용어: ${t.t} (${t.e})\n한 줄 설명: ${plain(t.short)}\n설명: ${(t.desc || []).map(plain).join(" ")}`;
+const newsText = (n, date) => [`AI 이슈 (${long(issueDay({ date }))}): ${plain(n.title)}`, n.first, ...(n.body || []), n.caution && `주의할 점: ${n.caution}`, n.use && `써먹기: ${n.use}`].filter(Boolean).map(plain).join("\n");
+const todayText = () => { const t = terms()[0], n = news()[0];
+  return [t && `${long(t.date)} 용어\n` + t.terms.map((x, i) => `${i + 1}. ${x.t} (${x.e}): ${plain(x.short)}`).join("\n"), n && `${long(issueDay(n))} AI 이슈\n` + (stories(n).map((x, i) => `${i + 1}. ${plain(x.title)}: ${plain(x.first || x.body?.[0])}`).join("\n") || "없음")].filter(Boolean).join("\n\n"); };
+window.Daily = { topics, today: todayText, esc };
+
 /* ---------- 펼치는 줄 ---------- */
 const OPEN = '<i class="open" aria-hidden="true"></i>';
 // 용어는 움직이는 도트 그림이 주인공이고, 글은 그 아래 붙는 보충 설명입니다.
@@ -32,13 +45,15 @@ const termRow = (t, date) => `<details class="term"><summary><span class="cat">$
   <div class="more">
     ${/^[a-z0-9-]+$/.test(t.dot || "") ? `<img class="dot" src="dots/${date}/${t.dot}.png" width="640" height="448" loading="lazy" alt="${esc(t.t)}: 움직이는 도트 그림. ${esc(String(t.short).replace(/<[^>]*>/g, ""))}">` : ""}
     <p class="desc">${(t.desc || []).map(rich).join(" ")}</p>
+    ${askBox("t", `t:${date}:${t.t}`, t.t, termText(t))}
   </div></details>`;
-const newsRow = n => `<details><summary><span class="cat">${PROJ[n.project] || ""}</span><h4>${rich(n.title)}</h4>${OPEN}</summary>
+const newsRow = (n, date) => `<details><summary><span class="cat">${PROJ[n.project] || ""}</span><h4>${rich(n.title)}</h4>${OPEN}</summary>
   <div class="more">${n.first ? `<p><b>${rich(n.first)}</b></p>` : ""}${paras(n.body)}
     ${n.caution ? `<h5>주의할 점</h5><p>${rich(n.caution)}</p>` : ""}
     ${n.use ? `<div class="tip"><h5>이렇게 써먹기</h5><p>${rich(n.use)}</p></div>` : ""}
     ${n.verify ? `<p class="ok">${CHECK[n.verify.level] || CHECK.single} ${rich(n.verify.note)}</p>` : ""}
     <ul class="src">${(n.sources || []).filter(s => /^https?:\/\//.test(s.url)).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} 원문</a></li>`).join("")}</ul>
+    ${askBox("n", `n:${date}:${n.title}`, plain(n.title), newsText(n, date))}
   </div></details>`;
 const head = (title, many) => `<div class="head"><h3>${title}</h3>${many ? `<button class="all" aria-expanded="false">모두 펼치기</button>` : ""}</div>`;
 
@@ -49,7 +64,7 @@ function newsHTML(d){
   if (!d) return "";
   const list = stories(d), day = issueDay(d);
   return `<section id="s-news">${head(`${day === before(today()) ? "어제의" : day === today() ? "오늘의" : short(day)} AI 이슈`, list.length > 1)}
-    ${d.lead ? `<p class="lead">${rich(d.lead)}</p>` : ""}${list.map(newsRow).join("") || `<p class="empty">확인을 통과한 새 이슈가 없었어요.</p>`}</section>`;
+    ${d.lead ? `<p class="lead">${rich(d.lead)}</p>` : ""}${list.map(n => newsRow(n, d.date)).join("") || `<p class="empty">확인을 통과한 새 이슈가 없었어요.</p>`}</section>`;
 }
 const jump = (t, n) => `<div class="jump">${t?.terms?.length ? `<a href="#s-terms" data-go="s-terms">용어 ${t.terms.length}개</a>` : ""}${n ? `<a href="#s-news" data-go="s-news">AI 이슈 ${stories(n).length}개</a>` : ""}${inApp ? "" : `<a href="#app">앱 내려받기</a>`}</div>`;
 
@@ -90,9 +105,9 @@ function drawPast(){
   }
   const hit = (...s) => s.some(x => { const v = String(x ?? "").toLowerCase(); return v.includes(q) || v.replace(/\s/g, "").includes(sq); });
   const ts = terms().flatMap(d => d.terms.map(t => ({ ...t, date: d.date }))).filter(t => hit(t.t, t.e, t.short)).slice(0, 30);
-  const ns = news().flatMap(d => stories(d)).filter(n => hit(n.title, n.first, (n.body || []).join(" "))).slice(0, 30);
+  const ns = news().flatMap(d => stories(d).map(n => ({ ...n, date: d.date }))).filter(n => hit(n.title, n.first, (n.body || []).join(" "))).slice(0, 30);
   $("list").innerHTML = (ts.length ? `<section>${head(`용어 ${ts.length}개`)}${ts.map(t => termRow(t, t.date)).join("")}</section>` : "")
-    + (ns.length ? `<section>${head(`AI 이슈 ${ns.length}개`)}${ns.map(newsRow).join("")}</section>` : "")
+    + (ns.length ? `<section>${head(`AI 이슈 ${ns.length}개`)}${ns.map(n => newsRow(n, n.date)).join("")}</section>` : "")
     || `<p class="empty">찾는 말이 없어요. 다른 말로 찾아 보세요.</p>`;
 }
 
@@ -136,6 +151,7 @@ document.addEventListener("visibilitychange", () => {
   if (Date.now() - checked > 5*60*1000) check();
 });
 $("get").hidden = inApp;
+{ const f = $("font"), on = () => { f.media = "all"; }; f.sheet ? on() : f.addEventListener("load", on); }   // 글꼴은 화면을 막지 않고 나중에
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
   // 가장 최근 그림 10장은 미리 받아 두어 인터넷이 끊겨도 보이게 합니다.
