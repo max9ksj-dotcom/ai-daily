@@ -4,8 +4,13 @@
 
 주소: https://max9ksj-dotcom.github.io/ai-daily/
 
+앱 내려받기(안드로이드, 윈도우): https://github.com/max9ksj-dotcom/ai-daily/releases/latest
+
+- `apps/android/`: 안드로이드 앱. `build.ps1`로 APK를 만듭니다. 매일 아침 7시 알림을 휴대폰이 직접 띄웁니다. 서명 키는 저장소에 없습니다.
+- `apps/windows/`: 윈도우 앱과 설치 파일. `.github/workflows/windows-app.yml`이 만들고 시험합니다.
+- 두 앱은 이 사이트를 화면으로 쓰므로 내용이 바뀌어도 다시 설치하지 않습니다.
 - `index.html`, `style.css`, `app.js`: 화면
-- `manifest.webmanifest`, `sw.js`, `icons/`: 앱 설치와 오프라인
+- `manifest.webmanifest`, `sw.js`, `icons/`: 홈 화면 추가와 오프라인
 - `data/terms.js`: 용어. 새 날짜 객체를 `window.TERMS` 맨 앞에 추가합니다. 하루에 10개, 열 분야에서 하나씩입니다.
 - `data/news.js`: AI 이슈. 새 날짜 객체를 `window.NEWS` 맨 앞에 추가합니다. `date`는 올린 날이고, 2026-12-30부터 내용은 그 전날의 이슈입니다.
   - `project`: model / product / dev / research / industry / video
