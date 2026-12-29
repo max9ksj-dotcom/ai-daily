@@ -1,0 +1,71 @@
+name: Windows app
+on:
+  push:
+    paths: ["apps/windows/**", ".github/workflows/windows-app.yml"]
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Release tag to attach the installer to"
+        required: true
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/windows
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Invoke-WebRequest 'https://www.nuget.org/api/v2/package/Microsoft.Web.WebView2' -OutFile wv2.zip
+          Expand-Archive wv2.zip wv2
+          New-Item -ItemType Directory out | Out-Null
+          $lib = Get-ChildItem wv2/lib -Directory | Where-Object Name -match '^net4' | Select-Object -Last 1
+          Copy-Item "$($lib.FullName)/Microsoft.Web.WebView2.Core.dll", "$($lib.FullName)/Microsoft.Web.WebView2.WinForms.dll", wv2/runtimes/win-x64/native/WebView2Loader.dll, MyDaily.exe.config out
+          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /target:winexe /platform:x64 /optimize+ /out:out\MyDaily.exe /win32icon:app.ico /win32manifest:app.manifest /r:out\Microsoft.Web.WebView2.Core.dll /r:out\Microsoft.Web.WebView2.WinForms.dll App.cs
+          if ($LASTEXITCODE) { throw 'csc' }
+          $nsis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          if (-not (Test-Path $nsis)) { choco install nsis -y --no-progress | Out-Null }
+          & $nsis /V2 setup.nsi
+          if ($LASTEXITCODE) { throw 'makensis' }
+          Get-Item daily-windows-setup.exe | Select-Object Length
+      - name: Install, open, uninstall
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Start-Process .\daily-windows-setup.exe /S -Wait
+          $dir = "$env:LOCALAPPDATA\Programs\MyDaily"
+          $links = "$([Environment]::GetFolderPath('Desktop'))\나만의 데일리.lnk", "$([Environment]::GetFolderPath('Programs'))\나만의 데일리.lnk"
+          foreach ($f in @("$dir\MyDaily.exe") + $links) { if (-not (Test-Path $f)) { throw "missing $f" } }
+          $p = Start-Process "$dir\MyDaily.exe" -PassThru
+          Start-Sleep 20
+          $p.Refresh(); if ($p.HasExited) { throw "app exited $($p.ExitCode)" }
+          "title: $($p.MainWindowTitle)"
+          Start-Process "$dir\MyDaily.exe" -Wait
+          "copies running: $(@(Get-Process MyDaily).Count)"
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $s = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = [Drawing.Bitmap]::new($s.Width, $s.Height)
+          [Drawing.Graphics]::FromImage($b).CopyFromScreen(0, 0, 0, 0, $b.Size); $b.Save("$PWD\screen.png")
+          $null = $p.CloseMainWindow(); if (-not $p.WaitForExit(8000)) { throw 'app did not close' }
+          Start-Sleep 3
+          Start-Process "$dir\uninstall.exe" /S -Wait; Start-Sleep 5
+          "left after uninstall: $(@(@($dir, "$env:LOCALAPPDATA\MyDaily") + $links | Where-Object { Test-Path $_ }) -join ', ')"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows
+          path: |
+            apps/windows/daily-windows-setup.exe
+            apps/windows/screen.png
+      - name: Attach to release
+        if: github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release }}
+        run: gh release upload $env:TAG daily-windows-setup.exe --clobber
