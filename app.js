@@ -1,106 +1,125 @@
-// data/news.js 의 window.NEWS(최신 날짜가 맨 앞)를 날짜별 카드로 그립니다.
-// 분야(필터 칩으로 보이는 것)
-const CAT = {
-  model:    "🧠 새 모델",
-  product:  "🚀 제품·기능",
-  dev:      "🛠️ 개발 도구",
-  research: "🔬 연구·논문",
-  industry: "🏢 업계·정책",
-  video:    "📺 영상"
-};
-// 11/20~21 예전 항목의 태그(필터 칩에는 안 보이고 '전체'에서만 보임)
-const LEGACY = {
-  tool:  "🛠️ 개발 도구",
-  blade: "⚔️ BladeArena",
-  beacon:"🗼 Beacon Beat",
-  format:"📝 서식 퍼즐",
-  mung:  "🌊 멍때리는 방"
-};
-const PROJ = { ...CAT, ...LEGACY };
-const VERIFY = {
-  official: ["ok",   "✅ 공식 발표 확인"],
-  cross:    ["ok",   "✅ 여러 매체 교차 확인"],
-  single:   ["warn", "⚠️ 단일 출처"]
-};
+// data/terms.js(용어)와 data/news.js(AI 이슈)를 날짜별로 읽기 좋게 그립니다.
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+// 글에는 <b>와 <mark>만 살리고, 나머지는 글자 그대로 보여 줍니다.
+const rich = s => esc(s).replace(/&#60;(\/?)(b|mark)&#62;/g, "<$1$2>");
+const paras = list => (list || []).map(p => `<p>${rich(p)}</p>`).join("");
+
 const WEEK = ["일","월","화","수","목","금","토"];
+const isoOf = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const dateOf = iso => { const [y,m,d] = iso.split("-").map(Number); return new Date(y, m-1, d); };
+const today = () => isoOf(new Date());
+const before = iso => { const d = dateOf(iso); d.setDate(d.getDate()-1); return isoOf(d); };
+const short = iso => { const d = dateOf(iso); return `${d.getMonth()+1}월 ${d.getDate()}일`; };
+const long = iso => `${short(iso)} ${WEEK[dateOf(iso).getDay()]}요일`;
 
-const tag = k => PROJ[k] ? `<span class="tag">${PROJ[k]}</span>` : "";
-const srcs = list => `<div class="src">${(list||[]).map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.type ? `<span class="stype">${s.type}</span>` : ""}${s.name}</a>`).join("")}</div>`;
-const verifyHTML = n => {
-  if (!n.verify) return "";
-  const [cls, label] = VERIFY[n.verify.level] || VERIFY.single;
-  return `<div class="verify ${cls}"><strong>${label}</strong>${n.verify.note || ""}</div>`;
-};
-const matches = (n, f) => f === "all" || n.project === f || (n.also || []).includes(f);
+const CAT = { design:"게임 기획", code:"프로그래밍", art:"그래픽", sound:"소리와 음악", ui:"화면과 조작", net:"네트워크", ai:"인공지능", math:"수학과 데이터", security:"보안", ship:"제작과 출시" };
+const PROJ = { model:"새 모델", product:"제품과 기능", dev:"개발 도구", research:"연구와 논문", industry:"업계와 정책", video:"영상",
+  tool:"개발 도구", blade:"BladeArena", beacon:"Beacon Beat", format:"서식 퍼즐", mung:"멍때리는 방" };   // 뒷줄은 11/20~21 예전 분류
+const CHECK = { official:"공식 발표로 확인했어요.", cross:"여러 매체로 확인했어요.", single:"출처가 한 곳뿐이에요." };
 
-function dateLabel(iso){
-  const [y,m,d] = iso.split("-").map(Number);
-  const w = WEEK[new Date(y, m-1, d).getDay()];
-  return { title:`${y}년 ${m}월 ${d}일`, wk:`${w}요일` };
+const sorted = list => (list || []).filter(d => /^\d{4}-\d\d-\d\d$/.test(d.date)).sort((a,b) => b.date.localeCompare(a.date));
+const news = () => sorted(window.NEWS), terms = () => sorted(window.TERMS);
+// 12월 30일부터는 아침에 '전날' 이슈를 올립니다. 그 전에는 그날 밤에 그날 소식을 올렸습니다.
+const issueDay = d => d.date >= "2026-12-30" ? before(d.date) : d.date;
+const stories = d => [...(d.top || []), ...(d.items || [])];
+
+/* ---------- 펼치는 줄 ---------- */
+const termRow = t => `<details><summary><span class="cat">${CAT[t.cat] || ""}</span><h4>${esc(t.t)} <small lang="en">${esc(t.e)}</small></h4><span class="short">${rich(t.short)}</span></summary>
+  <div class="more">${paras(t.what)}
+    <h5>왜 중요해요?</h5><p>${rich(t.why)}</p>
+    <h5>예를 들면</h5><p>${rich(t.example)}</p>
+    ${t.confuse ? `<h5>헷갈리기 쉬운 말</h5><p>${rich(t.confuse)}</p>` : ""}
+    <div class="tip"><h5>직접 해 보기</h5><p>${rich(t.tryit)}</p></div>
+    ${t.related?.length ? `<p class="rel">함께 알면 좋은 말: ${t.related.map(esc).join(", ")}</p>` : ""}
+  </div></details>`;
+const newsRow = n => `<details><summary><span class="cat">${PROJ[n.project] || ""}</span><h4>${rich(n.title)}</h4></summary>
+  <div class="more">${n.first ? `<p><b>${rich(n.first)}</b></p>` : ""}${paras(n.body)}
+    ${n.caution ? `<h5>주의할 점</h5><p>${rich(n.caution)}</p>` : ""}
+    ${n.use ? `<div class="tip"><h5>이렇게 써먹기</h5><p>${rich(n.use)}</p></div>` : ""}
+    ${n.verify ? `<p class="ok">${CHECK[n.verify.level] || CHECK.single} ${rich(n.verify.note)}</p>` : ""}
+    <ul class="src">${(n.sources || []).filter(s => /^https?:\/\//.test(s.url)).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} 원문</a></li>`).join("")}</ul>
+  </div></details>`;
+const head = (title, many) => `<div class="head"><h3>${title}</h3>${many ? `<button class="all" aria-expanded="false">모두 펼치기</button>` : ""}</div>`;
+
+function termsHTML(d){
+  return d?.terms?.length ? `<section id="s-terms">${head(`${d.date === today() ? "오늘의" : short(d.date)} 용어 ${d.terms.length}개`, true)}${d.terms.map(termRow).join("")}</section>` : "";
 }
-
-function storyHTML(n, i){
-  return `<article class="story">
-    <div class="meta"><span class="rank">TOP ${i+1}</span>${tag(n.project)}${(n.also||[]).map(tag).join("")}<span class="date">${n.when||""}</span></div>
-    <h4>${n.title}</h4>
-    ${n.first ? `<p class="first">${n.first}</p>` : ""}
-    ${(n.body||[]).map(p => `<p>${p}</p>`).join("")}
-    ${n.caution ? `<div class="caution"><strong>주의</strong>${n.caution}</div>` : ""}
-    ${n.use ? `<div class="use"><strong>👉 이렇게 써먹기</strong>${n.use}</div>` : ""}
-    ${n.orig ? `<div class="orig">${n.orig}</div>` : ""}
-    ${verifyHTML(n)}
-    ${srcs(n.sources)}
-  </article>`;
+function newsHTML(d){
+  if (!d) return "";
+  const list = stories(d), day = issueDay(d);
+  return `<section id="s-news">${head(`${day === before(today()) ? "어제의" : day === today() ? "오늘의" : short(day)} AI 이슈`, list.length > 1)}
+    ${d.lead ? `<p class="lead">${rich(d.lead)}</p>` : ""}${list.map(newsRow).join("") || `<p class="empty">확인을 통과한 새 이슈가 없었어요.</p>`}</section>`;
 }
+const jump = (t, n) => `<div class="jump">${t?.terms?.length ? `<a href="#s-terms" data-go="s-terms">용어 ${t.terms.length}개</a>` : ""}${n ? `<a href="#s-news" data-go="s-news">AI 이슈 ${stories(n).length}개</a>` : ""}</div>`;
 
-function itemHTML(n){
-  return `<article class="item">
-    <div class="meta">${tag(n.project)}<span class="date">${n.when||""}</span></div>
-    <h4>${n.title}</h4>
-    ${(n.body||[]).map(p => `<p>${p}</p>`).join("")}
-    ${n.use ? `<div class="use"><strong>👉 이렇게 써먹기</strong>${n.use}</div>` : ""}
-    ${n.orig ? `<div class="orig">${n.orig}</div>` : ""}
-    ${verifyHTML(n)}
-    ${srcs(n.sources)}
-  </article>`;
+/* ---------- 오늘 / 하루 / 지난 날 ---------- */
+function drawToday(){
+  const t = terms()[0], n = news()[0], now = today();
+  $("view").innerHTML = `<h2 class="date">${long(now)}</h2>
+    ${!t || t.date < now ? `<p class="note">${new Date().getHours() < 8 ? "오늘 것은 아침 7시에 올라와요. 그 전까지 마지막 것을 보여 드려요." : "오늘 것이 아직 올라오지 않아서 마지막 것을 보여 드려요."}</p>` : ""}
+    ${jump(t, n)}${termsHTML(t)}${newsHTML(n)}`;
 }
-
-function dayHTML(day, f){
-  const { title, wk } = dateLabel(day.date);
-  const top = (day.top||[]).filter(n => matches(n, f));
-  const rest = (day.items||[]).filter(n => matches(n, f));
-  let body = "";
-  if (f === "all") {
-    if (day.lead) body += `<p class="lead">${day.lead}</p>`;
-    if (day.glance && day.glance.length) {
-      body += `<div class="glance"><h3>오늘 한눈에</h3><ul>${day.glance.map(g => `<li><span class="pj">${PROJ[g.project]||""}</span><span>${g.text}</span></li>`).join("")}</ul></div>`;
-    }
+function drawDay(iso){
+  const t = terms().find(d => d.date === iso), n = news().find(d => d.date === iso);
+  $("view").innerHTML = `<a class="back" href="#past">지난 날 목록</a><h2 class="date">${long(iso)}</h2>` + (t || n ? jump(t, n) + termsHTML(t) + newsHTML(n) : `<p class="empty">이날 올라온 것이 없어요.</p>`);
+}
+function drawPast(){
+  const q = $("q").value.trim().toLowerCase(), sq = q.replace(/\s/g, "");
+  if (!q) {
+    const T = new Map(terms().map(d => [d.date, d])), M = new Map(news().map(d => [d.date, d]));
+    const days = [...new Set([...T.keys(), ...M.keys()])].sort().reverse();
+    $("list").innerHTML = `<ul class="days">${days.map(iso => { const t = T.get(iso), n = M.get(iso);
+      return `<li><a href="#d-${iso}"><b>${long(iso)}</b><span>${n?.lead ? esc(n.lead.replace(/<[^>]*>/g, "")) : t ? t.terms.slice(0, 4).map(x => esc(x.t)).join(", ") + " 등" : ""}</span><small>${[t && `용어 ${t.terms.length}개`, n && `AI 이슈 ${stories(n).length}개`].filter(Boolean).join(", ")}</small></a></li>`; }).join("")}</ul>`;
+    return;
   }
-  if (top.length) {
-    body += `<section class="sec"><h3>🔥 오늘 나에게 가장 중요한 소식</h3>${top.map(n => storyHTML(n, day.top.indexOf(n))).join("")}</section>`;
-  }
-  Object.keys(PROJ).forEach(k => {
-    const list = rest.filter(n => n.project === k);
-    if (list.length) body += `<section class="sec"><h3>${PROJ[k]}</h3>${list.map(itemHTML).join("")}</section>`;
-  });
-  if (f === "all" && day.review) {
-    const r = day.review;
-    body += `<div class="review"><strong>🔎 오늘의 검수</strong>후보 ${r.candidates ?? "?"}건 중 ${r.passed ?? "?"}건 통과${r.note ? ` · ${r.note}` : ""}</div>`;
-  }
-  if (!top.length && !rest.length) {
-    body += `<p class="empty">${f === "all" ? "이날은 검수를 통과한 새 소식이 없었어요." : "이날은 이 프로젝트 소식이 없었어요."}</p>`;
-  }
-  return `<article class="day" id="d-${day.date}">
-    <header class="day-head"><h2>${title}</h2><span class="wk">${wk}</span></header>
-    <div class="day-body">${body}</div>
-  </article>`;
+  const hit = (...s) => s.some(x => { const v = String(x ?? "").toLowerCase(); return v.includes(q) || v.replace(/\s/g, "").includes(sq); });
+  const ts = terms().flatMap(d => d.terms).filter(t => hit(t.t, t.e, t.short)).slice(0, 30);
+  const ns = news().flatMap(d => stories(d)).filter(n => hit(n.title, n.first, (n.body || []).join(" "))).slice(0, 30);
+  $("list").innerHTML = (ts.length ? `<section>${head(`용어 ${ts.length}개`)}${ts.map(termRow).join("")}</section>` : "")
+    + (ns.length ? `<section>${head(`AI 이슈 ${ns.length}개`)}${ns.map(newsRow).join("")}</section>` : "")
+    || `<p class="empty">찾는 말이 없어요. 다른 말로 찾아 보세요.</p>`;
 }
 
-function render(f){
-  const days = (window.NEWS || []).slice().sort((a,b) => b.date.localeCompare(a.date));
-  document.getElementById("days").innerHTML = days.length
-    ? days.map(d => dayHTML(d, f)).join("")
-    : `<p class="empty">아직 소식이 없어요. 오늘 밤 10시 30분에 첫 소식이 올라와요.</p>`;
+function route(){
+  const h = location.hash.slice(1), past = h === "past", day = /^d-\d{4}-\d\d-\d\d$/.test(h) ? h.slice(2) : null;
+  $("view").hidden = past; $("past").hidden = !past;
+  for (const [id, on] of [["nav-today", !past && !day], ["nav-past", past || !!day]]) on ? $(id).setAttribute("aria-current", "page") : $(id).removeAttribute("aria-current");
+  past ? drawPast() : day ? drawDay(day) : drawToday();
+  scrollTo(0, 0);
 }
+document.addEventListener("click", e => {
+  const go = e.target.closest("[data-go]"), all = e.target.closest(".all");
+  if (go) { e.preventDefault(); $(go.dataset.go).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); }
+  if (all) {
+    const open = all.getAttribute("aria-expanded") !== "true";
+    for (const d of all.closest("section").querySelectorAll("details")) d.open = open;
+    all.setAttribute("aria-expanded", open); all.textContent = open ? "모두 접기" : "모두 펼치기";
+  }
+});
+$("q").addEventListener("input", drawPast);
 
-render("all");
+/* ---------- 새로 올라온 것 확인, 설치 ---------- */
+let checked = Date.now(), openedOn = today();
+const stamp = () => `${news()[0]?.date} ${terms()[0]?.date} ${news()[0]?.lead}`;
+function check(){
+  checked = Date.now();
+  const was = stamp(); let left = 2;
+  const done = s => { s.remove(); if (!--left && was !== stamp()) route(); };
+  for (const f of ["news", "terms"]) { const s = document.createElement("script"); s.src = `data/${f}.js?t=${checked}`; s.onload = s.onerror = () => done(s); document.head.append(s); }
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) return;
+  if (openedOn !== today()) { openedOn = today(); route(); }
+  if (Date.now() - checked > 5*60*1000) check();
+});
+let ask = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); ask = e; $("install").hidden = false; });
+addEventListener("appinstalled", () => { $("install").hidden = true; });
+$("install").onclick = async () => { if (!ask) return; ask.prompt(); await ask.userChoice; ask = null; $("install").hidden = true; };
+$("ios").hidden = !(/iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone);
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+
+addEventListener("hashchange", route); route();
+}
