@@ -53,7 +53,12 @@ public class Morning extends BroadcastReceiver {
 
     @Override public void onReceive(Context context, Intent i) {
         Context c = context.getApplicationContext();
-        if (!RING.equals(i.getAction())) { next(c); return; }
+        if (!RING.equals(i.getAction())) {
+            // 휴대폰을 켰거나 시계가 바뀐 때. 꺼져 있어서 놓친 알림은 1분 뒤에 띄웁니다.
+            long at = prefs(c).getLong("at", 0), now = System.currentTimeMillis();
+            if (at != 0 && at <= now) set(c, now + 60 * 1000, 0); else keep(c);
+            return;
+        }
         int tries = prefs(c).getInt("tries", 0);
         boolean last = tries >= TRIES;
         // 도중에 꺼져도 끊기지 않게 다음 예약부터 해 둡니다.
