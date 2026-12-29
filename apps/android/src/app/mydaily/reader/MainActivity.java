@@ -28,7 +28,7 @@ public class MainActivity extends Activity {
     private WebView web;
     private View offline;
     private Button again;
-    private boolean failed;
+private boolean failed, fromCopy;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -51,7 +51,11 @@ public class MainActivity extends Activity {
                 return true;
             }
             @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
-                if (r.isForMainFrame()) { failed = true; again.setText("다시 시도"); offline.setVisibility(View.VISIBLE); }
+                if (!r.isForMainFrame()) return;
+                if (!fromCopy) { load(true); return; }   // 인터넷이 안 되면 휴대폰에 남은 사본으로
+                failed = true;
+                again.setText("다시 시도");
+                offline.setVisibility(View.VISIBLE);
             }
             @Override public void onPageFinished(WebView v, String url) {
                 if (!failed) offline.setVisibility(View.GONE);
@@ -69,18 +73,29 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** 새로 고침까지 되도록 주소에 시각을 붙여 엽니다. */
-    private void open() {
-        failed = false;
+private void open() {
         again.setText("여는 중…");
-        web.loadUrl(SITE + "?t=" + System.currentTimeMillis() / 1000 + "#today");
+        load(false);
+    }
+
+    private void load(boolean copy) {
+        failed = false;
+        fromCopy = copy;
+        web.getSettings().setCacheMode(copy ? WebSettings.LOAD_CACHE_ELSE_NETWORK : WebSettings.LOAD_DEFAULT);
+        web.loadUrl(SITE);
     }
 
     @Override protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
-        if (i.getBooleanExtra("morning", false)) open();
+        if (!i.getBooleanExtra("morning", false)) return;
+        // 알림을 누르면 오늘 화면을 새로 받아서 보여 줍니다.
+        if (failed || fromCopy) open(); else web.evaluateJavascript("location.hash='today';location.reload()", null);
     }
-    @Override protected void onResume() { super.onResume(); web.onResume(); }
+    @Override protected void onResume() {
+        super.onResume();
+        web.onResume();
+        if (offline.getVisibility() == View.VISIBLE) open();
+    }
     @Override protected void onPause() { web.onPause(); super.onPause(); }
     @Override protected void onDestroy() { web.destroy(); super.onDestroy(); }
 
