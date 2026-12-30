@@ -141,10 +141,51 @@ let checked = Date.now(), openedOn = today();
 const stamp = () => `${news()[0]?.date} ${terms()[0]?.date} ${news()[0]?.lead}`;
 function check(){
   checked = Date.now();
-  const was = stamp(); let left = 2;
-  const done = s => { s.remove(); if (!--left && was !== stamp()) route(); };
+  const was = stamp(), had = { NEWS: window.NEWS, TERMS: window.TERMS }; let left = 2;
+  const done = s => {
+    s.remove(); if (--left) return;
+    for (const k in had) if (newest(window[k]) < newest(had[k])) window[k] = had[k];   // 저장소에서 읽어 둔 새것을 사이트의 옛것으로 되돌리지 않습니다.
+    if (was !== stamp()) route();
+    direct();
+  };
   for (const f of ["news", "terms"]) { const s = document.createElement("script"); s.src = `data/${f}.js?t=${checked}`; s.onload = s.onerror = () => done(s); document.head.append(s); }
 }
+
+/* ---------- 사이트가 늦을 때 ---------- */
+// GitHub가 밀리면 오늘 것이 저장소에는 있는데 사이트에는 없습니다. 그때는 저장소의 파일을 직접 읽습니다. (2026-12-31에 겪음)
+const RAW = "https://raw.githubusercontent.com/max9ksj-dotcom/ai-daily/main/";
+const newest = list => sorted(list)[0]?.date || "";
+// 데이터 파일은 JSON이 아니라 JS로 적은 목록입니다. 실행하지 않고, 글자만 JSON으로 바꿔서 읽습니다.
+function parse(js){
+  const TOKEN = /"(?:[^"\\]|\\[^])*"|'(?:[^'\\]|\\[^])*'|`(?:[^`\\]|\\[^])*`|\/\/[^\n]*|\/\*[^]*?\*\/|[A-Za-z_$][\w$]*|,(?=\s*[\]}])|[^]/g;
+  const text = s => `"${s.slice(1, -1).replace(/\\([^])|["\n\r\t]/g, (m, c) => c === undefined ? JSON.stringify(m).slice(1, -1) : c === "\n" ? "" : /["\\\/bfnrtu]/.test(c) ? m : c)}"`;
+  const bare = js.replace(TOKEN, m => /^\/[\/*]/.test(m) ? "" : m);
+  const json = bare.slice(bare.search(/^window\.\w+\s*=/m)).replace(/^[^=]*=/, "").replace(/;\s*$/, "")
+    .replace(TOKEN, m => /^["'`]/.test(m) ? text(m) : m[0] === "," && m.length === 1 ? m : /^[A-Za-z_$]/.test(m) && !/^(true|false|null)$/.test(m) ? `"${m}"` : m);
+  return JSON.parse(json.replace(/("(?:[^"\\]|\\.)*")|,(?=\s*[\]}])/g, "$1"));
+}
+let reading = false;
+async function direct(){
+  const now = today(), late = [["news", "NEWS"], ["terms", "TERMS"]].filter(([, k]) => newest(window[k]) < now);
+  if (reading || !late.length || new Date().getHours() < 6) return;   // 오늘 것은 6시쯤부터 만들어집니다.
+  reading = true;
+  const was = stamp();
+  await Promise.all(late.map(async ([f, k]) => {
+    try {
+      const r = await fetch(`${RAW}data/${f}.js?t=${Date.now()}`, { signal: AbortSignal.timeout(20000) });
+      const list = r.ok ? parse(await r.text()) : [];
+      if (newest(list) > newest(window[k])) window[k] = list;
+    } catch {}
+  }));
+  reading = false;
+  if (was !== stamp()) route();
+}
+// 그림도 사이트에 아직 없으면 저장소에서 가져옵니다.
+document.addEventListener("error", e => {
+  const path = e.target.matches?.("img.dot") && /^dots\/[\w-]+\/[\w-]+\.png$/.exec(e.target.getAttribute("src"))?.[0];
+  if (path) e.target.src = RAW + path;
+}, true);
+
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) return;
   if (openedOn !== today()) { openedOn = today(); route(); }
@@ -158,5 +199,5 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.ready.then(() => setTimeout(() => { const d = terms()[0]; for (const t of d?.terms || []) if (t.dot) fetch(`dots/${d.date}/${t.dot}.png`).catch(() => {}); }, 1500));
 }
 
-addEventListener("hashchange", route); route();
+addEventListener("hashchange", route); route(); direct();
 }
