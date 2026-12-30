@@ -4,6 +4,72 @@
 // 11/20~21 항목은 예전 분류(tool/blade/beacon/format/mung)를 그대로 둡니다.
 window.NEWS = [
   {
+    date: "2026-12-31",
+    lead: "어제는 AI 업계의 돈과 정치 이야기가 중심이었어요. 오라클이 오픈AI 전용 칩을 사려고 큰 빚을 낸다는 보도, 미국 하원이 AI 회사 대표 5명을 청문회에 부른 소식, 메타 AI 책임자의 비공개 발언 보도예요.",
+    glance: [
+      { project: "industry", text: "오라클, 오픈AI 칩 사려 대출 보도" },
+      { project: "industry", text: "AI 대표 5명, 2월 하원 청문회" },
+      { project: "industry", text: "메타 AI 책임자 비공개 발언 논란" }
+    ],
+    top: [
+      {
+        project: "industry",
+        when: "12.29 (미국)",
+        title: "오라클, 오픈AI 전용 칩 'Jalapeño'를 사려고 브로드컴에서 최대 157억 달러 빌린다 (보도)",
+        first: "오라클이 <mark>브로드컴에서 약 157억 달러를 빌려 오픈AI의 자체 AI 칩 'Jalapeño'를 산다</mark>고 디 인포메이션이 보도했어요.",
+        body: [
+          "보도에 따르면 브로드컴이 빌려주는 돈은 최대 <b>157억 달러</b>(약 20조 원)예요. 오라클이 칩을 직접 소유하고 오픈AI에 빌려주는(리스) 방식이라고 해요. 칩을 사는 총액은 대출보다 더 클 수 있다고 해요.",
+          "Jalapeño는 오픈AI가 6월에 공개한 첫 자체 AI 칩이에요. 브로드컴과 함께 설계했고 챗GPT처럼 질문에 답하는 '추론' 작업용이에요. 오라클과 브로드컴은 이달 초 각자 같은 금액의 대출 계약을 공시했지만, 상대 이름은 밝히지 않았어요."
+        ],
+        caution: "디 인포메이션의 단독 보도이고, 로이터는 직접 확인하지 못했다고 밝혔어요. 오라클·브로드컴·오픈AI는 아직 공식 입장을 내지 않았어요. 금액은 보도마다 '약 160억'과 '157억'으로 조금 달라요.",
+        use: "AI는 모델만이 아니라 칩과 빚으로도 돌아가요. 'AI 칩 + 설계 + 금융'이 한 묶음으로 움직인다는 걸 알아 두면 뉴스가 읽혀요.",
+        orig: "Oracle borrowing up to $16 billion to buy OpenAI's Jalapeño chips, the Information reports",
+        verify: { level: "cross", note: "디 인포메이션의 원 보도(12월 29일)와, 이를 인용해 전한 로이터 기사(The Star 12월 30일자 전재, 로이터는 12월 29일자)를 확인했어요. 로이터는 독자 검증은 못 했다고 밝혔어요." },
+        sources: [
+          { type: "뉴스", name: "The Information", url: "https://www.theinformation.com/articles/oracle-borrowing-16-billion-buy-openais-jalapeno-chips" },
+          { type: "뉴스", name: "로이터(The Star 전재)", url: "https://www.thestar.com.my/tech/tech-news/2026/12/30/oracle-borrowing-up-to-16-billion-to-buy-openai039s-jalapeo-chips-the-information-reports" }
+        ]
+      },
+      {
+        project: "industry",
+        when: "12.29 (미국)",
+        title: "미 하원, 2월 9일 AI 청문회에 아모데이·올트먼·머스크·저커버그·피차이 부른다",
+        first: "미 하원 에너지상무위원회의 차기 위원장이 <mark>2월 9일 AI 청문회에 AI 회사 대표 5명이 나온다</mark>고 밝혔어요.",
+        body: [
+          "발표한 사람은 차기 위원장 프랭크 팔론(민주당)이에요. 나오는 사람은 앤트로픽 <b>다리오 아모데이</b>, 오픈AI 샘 올트먼, 메타 마크 저커버그, 구글 순다르 피차이, 스페이스X 일론 머스크예요.",
+          "팔론은 의회가 AI의 '규칙'을 정할 책임이 있다고 말했어요. 같은 날 상원의 버니 샌더스도 이 5명과 마이크로소프트 사티아 나델라에게 따로 청문회 출석을 요청하는 편지를 보냈어요. 날짜는 아직 없어요."
+        ],
+        caution: "청문회는 2027년 2월 9일 예정이고 아직 열리지 않았어요. 어떤 법이 나올지는 정해진 게 없어요. 일부 매체가 적은 '48시간 사고 보고' 같은 주제는 예상이에요.",
+        orig: "House calls Musk, Amodei, Altman and Zuckerberg to AI hearing",
+        verify: { level: "cross", note: "CNBC(12월 29일 오전 11:12 EST)를 직접 확인했고, 악시오스·블룸버그·더 힐·엔가젯도 같은 날 같은 일정과 명단을 보도했어요." },
+        sources: [
+          { type: "뉴스", name: "CNBC", url: "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html" },
+          { type: "뉴스", name: "Axios", url: "https://www.axios.com/2026/12/29/ai-anthropic-amodei-altman-musk-meta-hearing" },
+          { type: "뉴스", name: "The Hill", url: "https://thehill.com/policy/technology/6305857-ai-ceos-to-testify-congress/" }
+        ]
+      },
+      {
+        project: "industry",
+        when: "12.29 (미국)",
+        title: "메타 AI 책임자 알렉산더 왕의 비공개 강연 녹음이 보도돼 논란 (보도)",
+        first: "뉴욕타임스가 <mark>메타의 AI 최고 책임자 알렉산더 왕이 올여름 비공개 행사에서 한 발언</mark>을 녹음으로 보도했어요.",
+        body: [
+          "왕은 스타트업 창업자들이 모인 행사에서 약 45분간 이야기했어요. 보도에 따르면 AI가 사람보다 사업을 더 잘 만들 수 있고, 메타 같은 큰 회사가 경제를 비게 만들 수 있다고 말했어요. 정부가 AI가 만든 부를 다시 나눠 줄 것이라고도 했어요.",
+          "이 말은 'AI는 노동자에게 힘을 준다'는 저커버그의 공개 입장과 달라 보여요. 왕은 X에서 거친 표현을 사과했고, 기사는 앞뒤 맥락이 빠진 발췌라고 했어요. 진행자였던 투자사 창업자는 일부러 도발적으로 물었다고 해요."
+        ],
+        caution: "녹음 전체가 아니라 기사가 고른 발췌예요. 메타의 공식 입장은 테크크런치 기사에 없었어요. 원 보도는 뉴욕타임스예요.",
+        orig: "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+        verify: { level: "cross", note: "테크크런치(12월 29일 오후 4:02 PST)를 직접 확인했고, 원 보도는 뉴욕타임스라고 밝혀요. 더 힐도 같은 날 같은 내용을 전했어요. 뉴욕타임스 원문은 열어 보지 못했어요." },
+        sources: [
+          { type: "뉴스", name: "TechCrunch", url: "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/" },
+          { type: "뉴스", name: "The Hill", url: "https://thehill.com/policy/technology/6307099-meta-executive-alexandr-wang-ai-comments/" }
+        ]
+      }
+    ],
+    items: [],
+    review: { candidates: 14, passed: 3, note: "무어 스레드 C256과 샌드AI MAGI-2는 12월 28~29일 발표라 어제 소식이 아니에요. 래블업 '미르'와 정부 프론티어 AI 계획은 두 곳 확인이 안 돼 뺐어요. 술레이만 로봇세 발언·인도 중앙은행 보고서는 날짜나 출처가 확인되지 않았어요." }
+  },
+  {
     date: "2026-12-30",
     lead: "구글이 크리스마스 연휴에 해커가 제미나이 4 모델 두 개의 코드를 빼 갔다고 밝혔어요. 어제 검수를 통과한 소식은 이 한 건이에요.",
     glance: [
