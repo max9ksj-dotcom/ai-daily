@@ -4,6 +4,53 @@
 // 11/20~21 항목은 예전 분류(tool/blade/beacon/format/mung)를 그대로 둡니다.
 window.NEWS = [
   {
+    date: "2027-01-01",
+    lead: "어제는 AI 회사의 보안과 규칙 이야기가 중심이었어요. 앤트로픽이 구글 제미나이 코드 도난과 비슷한 해킹 시도를 막았다는 보도와, 스페이스X 직원들이 클로드로 그록을 훈련한 일로 접근이 끊겼다는 보도예요.",
+    glance: [
+      { project: "industry", text: "앤트로픽, 해킹 시도 막았다 보도" },
+      { project: "industry", text: "스페이스X, 클로드 접근 차단 보도" }
+    ],
+    top: [
+      {
+        project: "industry",
+        when: "12.30 (미국)",
+        title: "앤트로픽, 구글 제미나이 코드 도난과 비슷한 침입 시도를 막았다 (보도)",
+        first: "로이터는 <mark>앤트로픽이 구글이 밝힌 것과 비슷한 침입 시도를 찾아내 막았다</mark>고 익명의 관계자를 인용해 보도했어요.",
+        body: [
+          "구글은 12월 24~25일에 정체불명의 해커가 <b>제미나이 4</b> 모델 두 개(Hydrogen, Carbon)의 소프트웨어 코드를 복사해 갔다고 밝혔어요. 직원 인증 정보의 허점을 이용해 테스트 환경에 들어왔다고 해요. 구글은 모델 조작이나 이용자 데이터 접근 징후는 없다고 했어요.",
+          "앤트로픽 관계자는 로이터에 소스 코드, 고객·직원 데이터, 모델, 모델 가중치에 영향이 없다고 말했어요. 다리오 아모데이 대표도 X에 '이번 주 공격으로 뚫리지 않았다'고 썼고, 보안을 새해 최우선으로 삼겠다고 했어요."
+        ],
+        caution: "앤트로픽 쪽 설명은 익명 관계자와 대표의 X 글이에요. 두 공격이 같은 해커의 짓인지는 확인되지 않았어요.",
+        use: "AI 회사도 직원 계정 하나가 뚫리면 위험해요. 우리 프로젝트도 <b>키와 계정 권한</b>을 최소로 줘야 해요.",
+        orig: "Exclusive: Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, source says",
+        verify: { level: "cross", note: "로이터 단독 보도(12월 30일 미국 시각, US News 전재)와 The Hacker News(12월 31일)가 같은 내용을 전했고, 구글의 공시 내용도 The Hacker News로 확인했어요." },
+        sources: [
+          { type: "뉴스", name: "로이터(US News 전재)", url: "https://money.usnews.com/investing/news/articles/2026-12-30/exclusive-anthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-source-says" },
+          { type: "뉴스", name: "The Hacker News", url: "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html" }
+        ]
+      },
+      {
+        project: "industry",
+        when: "12.30 (미국)",
+        title: "스페이스X 직원들이 클로드로 그록을 훈련해 접근이 끊겼다는 보도, 머스크는 '며칠 만에 복구' 반박",
+        first: "뉴욕타임스 보도에 따르면 <mark>스페이스X 직원 수백 명이 클로드의 답을 써서 AI를 훈련하다 걸려</mark> 접근이 막혔어요.",
+        body: [
+          "이런 방식을 '증류'(distillation, 다른 모델의 답을 모아 새 모델을 훈련하는 일)라고 하고, 앤트로픽 약관은 이를 금지해요. 보도에 따르면 앤트로픽이 11월에 규모를 알고 스페이스X 경영진에 알렸고, 스페이스X는 직원 접근을 껐어요.",
+          "일론 머스크는 X에서 분쟁은 빨리 풀렸고 며칠 안에 접근을 되살렸다고 반박했어요. 클로드에서 나온 코딩 예시는 아주 적다고도 했어요. 한 투자자는 그록 훈련 데이터의 약 <b>0.0001%</b>라고 추정했어요."
+        ],
+        caution: "뉴욕타임스의 익명 취재원에 기댄 보도예요. 앤트로픽은 공개적으로 입장을 내지 않았고, 매체마다 접근이 영구 차단인지 임시인지 다르게 전해요.",
+        orig: "Report: SpaceX suspended employees' access to Anthropic models over AI distillation",
+        verify: { level: "cross", note: "SiliconANGLE(12월 30일 미국 시각)과 The Information 브리핑이 NYT 보도를 각각 전했고, 머스크의 반박 내용도 SiliconANGLE에서 확인했어요." },
+        sources: [
+          { type: "뉴스", name: "SiliconANGLE", url: "https://siliconangle.com/2026/12/30/report-spacex-suspended-employees-access-to-anthropic-models-over-ai-distillation/" },
+          { type: "뉴스", name: "The Information", url: "https://www.theinformation.com/briefings/spacex-cut-employee-access-anthropic-claude-following-distillation" }
+        ]
+      }
+    ],
+    items: [],
+    review: { candidates: 12, passed: 2, note: "ByteDance SeedWorld는 29일 발표라 제외, 칩 수출 규제법은 12월 28일 이전 보도라 제외, 카카오 윤리 보고서·AI타임스 단독 기사는 두 번째 출처 미확인, Qwen-Image-3.5와 인도 정부 AI 제한은 확인 실패, 오라클 보도 등은 이미 실린 소식." }
+  },
+  {
     date: "2026-12-31",
     lead: "어제는 AI 업계의 돈과 정치 이야기가 중심이었어요. 오라클이 오픈AI 전용 칩을 사려고 큰 빚을 낸다는 보도, 미국 하원이 AI 회사 대표 5명을 청문회에 부른 소식, 메타 AI 책임자의 비공개 발언 보도예요.",
     glance: [
