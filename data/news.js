@@ -4,6 +4,55 @@
 // 11/20~21 항목은 예전 분류(tool/blade/beacon/format/mung)를 그대로 둡니다.
 window.NEWS = [
   {
+    date: "2027-01-02",
+    lead: "어제는 스페이스X 슈퍼인텔리전스가 새 모델 그록 5를 베타로 내놨고, 뉴욕의 AI 안전법이 시행에 들어갔어요.",
+    glance: [
+      { project: "model", text: "그록 5 베타 공개 (회사 발표)" },
+      { project: "industry", text: "뉴욕 AI 안전법 시행 시작" }
+    ],
+    top: [
+      {
+        project: "model",
+        when: "12.31 (미국)",
+        title: "스페이스X 슈퍼인텔리전스, 그록 5를 베타로 공개",
+        first: "스페이스X 슈퍼인텔리전스(옛 xAI)가 코딩·공학·지식 업무용 새 모델 <mark>그록 5를 베타로 공개</mark>했어요.",
+        body: [
+          "회사 발표에 따르면 그록 5는 파라미터(모델 크기를 나타내는 숫자) <b>1.8조 개</b>의 '루프 트랜스포머'이고, <b>100조 토큰</b>으로 훈련했어요. 베타는 신청한 사람과 기업 고객이 쓸 수 있고, 개발 도구 '그록 빌드'에서도 써 볼 수 있어요.",
+          "회사가 낸 표에서 그록 5 베타는 CodeBench 4.1에서 <b>67.5%</b>(클로드 오퍼스 5.6은 63.9%), TeslaBench에서 <b>85.3%</b>(82.7%)로 앞섰어요. 반대로 HLE-Diamond는 <b>60.2%</b>로 오퍼스 5.6의 75.9%보다 낮고, Terminal-Bench 4.1도 67.7%로 73.7%보다 낮아요.",
+          "API 가격은 입력 100만 토큰당 <b>$2</b>, 출력은 <b>$6</b>이고, 베타 동안은 50% 할인이에요."
+        ],
+        caution: "모든 수치는 회사 발표 기준이고, 제3자 검증은 아직 없어요. 모델 카드(안전성 평가 문서)도 나중에 공개한다고만 했어요. 공식 글에 올린 시각이 적혀 있지 않아서, 한국 시간으로 1일인지 12월 31일인지는 확인하지 못했어요.",
+        use: "신청하면 베타를 써 볼 수 있어요. 코딩을 맡겨 보고 다른 모델과 직접 비교해 보세요.",
+        orig: "Introducing Grok 5",
+        verify: { level: "official", note: "스페이스X 슈퍼인텔리전스 공식 사이트의 'Introducing Grok 5'(12월 31일자)와 공식 X 글을 직접 확인했어요. 벤치마크 수치는 회사 발표 기준이에요." },
+        sources: [
+          { type: "공식", name: "SpaceX Super Intelligence 공식 글", url: "https://spacexsi.com/news/grok-5" },
+          { type: "공식", name: "SpaceX Super Intelligence 공식 X", url: "https://x.com/SpaceXSI/status/2138737898082226601" },
+          { type: "뉴스", name: "Unite.AI", url: "https://www.unite.ai/spacex-super-intelligence-debuts-grok-5-beta-with-50-api-discount/" }
+        ]
+      }
+    ],
+    items: [
+      {
+        project: "industry",
+        when: "01.01 (미국)",
+        title: "[후속] 뉴욕 AI 안전법(RAISE법) 시행 시작",
+        body: [
+          "2025년 12월에 서명된 뉴욕 RAISE법이 <b>1월 1일</b>부터 시행돼요. 매출이 5억 달러가 넘는 대형 프런티어(최첨단) AI 개발사는 심각한 안전 사고를 <b>72시간 안에</b> 주에 알리고, 안전 계획을 공개해야 해요.",
+          "집행은 주 법무장관이 맡고, 개인이 직접 소송을 낼 수는 없어요."
+        ],
+        orig: "New York RAISE Act takes effect January 1, 2027",
+        verify: { level: "cross", note: "Wiley 법률 알림과 CIO Dive가 시행일을 1월 1일로 같게 전했고, 2025년 12월 19일 주지사 발표도 확인했어요. 시행일 보도 자체는 1월 1일자 기사를 확인하지 못해 법의 내용 위주로 썼어요." },
+        sources: [
+          { type: "뉴스", name: "CIO Dive", url: "https://www.ciodive.com/news/new-york-ai-model-safety-requirements/808557/" },
+          { type: "뉴스", name: "Wiley", url: "https://www.wiley.law/alert-New-York-Finalizes-RAISE-Act-for-Frontier-AI-Models-Law-Takes-Effect-January-1-2027" },
+          { type: "공식", name: "뉴욕 주지사 보도자료(2025.12.19)", url: "https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models" }
+        ]
+      }
+    ],
+    review: { candidates: 12, passed: 2, note: "GPT-Ada·비트텐서 해킹·OpenSSH 10.7은 12월 21~30일 소식이라 뺐어요. 개인정보 논란·AI 해킹 보도는 공식 출처나 두 번째 신뢰 매체를 못 찾아 뺐어요." }
+  },
+  {
     date: "2027-01-01",
     lead: "어제는 AI 회사의 보안과 규칙 이야기가 중심이었어요. 앤트로픽이 구글 제미나이 코드 도난과 비슷한 해킹 시도를 막았다는 보도와, 스페이스X 직원들이 클로드로 그록을 훈련한 일로 접근이 끊겼다는 보도예요.",
     glance: [
